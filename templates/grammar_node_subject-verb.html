@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Subject-Verb Agreement Planet - Grammar Galaxy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Comic Sans MS",Arial,sans-serif;background:linear-gradient(135deg,#0d1b2a,#1a1500,#120f00);min-height:100vh;padding:20px;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto}
+.nh{background:linear-gradient(135deg,#ffd700,#ff8c00);border-radius:22px;padding:22px 28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 8px 32px rgba(255,215,0,.4)}
+.ntw{display:flex;align-items:center;gap:14px}
+.ni{font-size:48px}.nn{font-size:26px;font-weight:bold;color:white}
+.nd{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sr{display:flex;gap:10px}
+.sb{background:rgba(255,255,255,.2);padding:6px 14px;border-radius:12px;color:white;font-size:14px;font-weight:bold}
+.bb{background:rgba(255,255,255,.2);color:white;border:none;padding:8px 18px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.bb:hover{background:rgba(255,255,255,.35)}
+.tabs{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.tab{flex:1;min-width:160px;padding:14px 12px;border-radius:16px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:14px;font-weight:bold;cursor:pointer;transition:all .3s;text-align:center;font-family:inherit}
+.tab:hover{background:rgba(255,255,255,.15);color:white}
+.tab.active{background:linear-gradient(135deg,#ffd700,#ff8c00);color:white;border-color:#ffd700;box-shadow:0 4px 16px rgba(255,215,0,.4)}
+.tab.done{border-color:#ffd700;color:#ffd700}
+.tab.done::after{content:" ✓"}
+.aa{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;min-height:400px}
+.at{font-size:22px;font-weight:bold;color:#ffd700;margin-bottom:6px}
+.as{color:rgba(255,255,255,.55);font-size:13px;margin-bottom:20px}
+.pw{margin-bottom:20px}.pt{background:rgba(255,255,255,.12);height:10px;border-radius:5px;overflow:hidden}
+.pf{background:linear-gradient(90deg,#ffd700,#ffd700);height:100%;border-radius:5px;transition:width .5s}
+.pl{color:rgba(255,255,255,.5);font-size:12px;margin-top:4px}
+.qb{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;font-size:18px;color:white;text-align:center;margin-bottom:20px;line-height:1.7}
+.blank{color:#ffd700;font-weight:bold;font-size:22px}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.opt{padding:14px 16px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:white;font-size:15px;font-family:inherit;font-weight:bold;border-radius:14px;cursor:pointer;transition:all .3s;text-align:left}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.opt:disabled{cursor:not-allowed}
+.opt.ok{background:linear-gradient(135deg,#00b894,#00cec9)!important;border-color:#00cec9!important}
+.opt.no{background:linear-gradient(135deg,#ff7675,#d63031)!important;border-color:#d63031!important}
+.fb{padding:12px 18px;border-radius:12px;font-size:15px;font-weight:bold;margin-top:12px;text-align:center;display:none}
+.fb.show{display:block}.fb.ok{background:rgba(0,184,148,.25);color:#00b894;border:1px solid #00b894}
+.fb.no{background:rgba(255,118,117,.25);color:#ff7675;border:1px solid #ff7675}
+.xpp{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;font-size:32px;font-weight:bold;padding:20px 40px;border-radius:20px;z-index:9999;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.xpp.show{transform:translate(-50%,-50%) scale(1)}
+.res{text-align:center;padding:30px 0}
+.re{font-size:72px;margin-bottom:16px}.rt{font-size:26px;font-weight:bold;color:#ffd700;margin-bottom:10px}
+.rs{font-size:17px;color:rgba(255,255,255,.8);margin-bottom:16px}
+.rx{display:inline-block;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;padding:10px 28px;border-radius:16px;font-size:22px;font-weight:bold;margin-bottom:20px}
+.nxt{background:linear-gradient(135deg,#ffd700,#ff8c00);color:white;border:none;padding:12px 28px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;margin:6px;transition:transform .2s}
+.nxt:hover{transform:scale(1.04)}
+.bbadge{display:inline-block;background:linear-gradient(135deg,#e84393,#d63031);color:white;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:12px}
+.bar{position:relative;background:rgba(0,0,0,.3);border-radius:16px;height:320px;margin-bottom:16px;border:2px solid rgba(255,255,255,.1)}
+.bub{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:white;text-align:center;padding:4px;cursor:pointer;user-select:none;animation:rise linear forwards}
+@keyframes rise{from{bottom:-60px}to{bottom:110%}}
+.bub:hover{transform:scale(1.1)}
+.qi{background:rgba(255,255,255,.1);border-radius:12px;padding:14px;font-size:16px;color:white;text-align:center;margin-bottom:14px;font-weight:bold}
+.dz{min-height:54px;border:2px dashed rgba(255,255,255,.3);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wt{padding:9px 14px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px;transition:all .2s}
+.wt:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+.wt.used{opacity:.3;pointer-events:none}
+.tc{padding:9px 14px;background:linear-gradient(135deg,#ffd700,#ff8c00);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px}
+</style></head><body>
+<div class="container">
+<div class="nh">
+  <div class="ntw"><div class="ni">✅</div><div><div class="nn">Subject-Verb Agreement Planet</div><div class="nd">She GOES, They GO — verbs must match subjects!</div></div></div>
+  <div class="hr"><div class="sr"><div class="sb" id="XB">✨ 0 XP</div><div class="sb" id="SB">⭐ 0 Stars</div></div><a class="bb" href="/grammar">← Back to Galaxy</a></div>
+</div>
+<div class="tabs">
+  <div class="tab active" id="T0" onclick="sw(0)">🕵️ Activity 1<br><small>Error Spotter</small></div>
+  <div class="tab" id="T1" onclick="sw(1)">✏️ Activity 2<br><small>Fill in Blank</small></div>
+  <div class="tab" id="T2" onclick="sw(2)">❓ Activity 3<br><small>Agreement MCQ</small></div>
+  <div class="tab" id="T3" onclick="sw(3)">👾 Boss Level<br><small>Mix Challenge</small></div>
+</div>
+<div class="aa" id="AA"></div>
+</div>
+<div class="xpp" id="XP"></div>
+<script>
+const NID="subject_verb",NN="Subject-Verb Agreement";
+const LBLS=["🕵️ Error Spotter","✏️ Fill in Blank","❓ Agreement MCQ","👾 Boss Level"];
+const Q1=[{q:"Find the error: She go to school every day.",correct:"go → goes",options:["go → goes","She → They","every → all","school → college"]},
+ {q:"Find the error: They plays cricket.",correct:"plays → play",options:["plays → play","They → He","cricket → bat","the → a"]},
+ {q:"Find the error: He have two sisters.",correct:"have → has",options:["have → has","He → She","two → second","sisters → sister"]},
+ {q:"Find the error: The children is playing.",correct:"is → are",options:["is → are","The → A","children → child","playing → play"]},
+ {q:"Find the error: Either of the boys are responsible.",correct:"are → is",options:["are → is","Either → Both","boys → boy","responsible → careful"]},
+ {q:"Find the error: Neither of them have come.",correct:"have → has",options:["have → has","Neither → Either","them → they","come → came"]},
+ {q:"Find the error: The news are shocking.",correct:"are → is",options:["are → is","The → A","news → new","shocking → shocked"]},
+ {q:"Find the error: Mathematics are my favourite subject.",correct:"are → is",options:["are → is","Mathematics → Math","my → mine","subject → class"]},
+ {q:"Find the error: Each of the students have a book.",correct:"have → has",options:["have → has","Each → All","students → student","a → the"]},
+ {q:"Find the error: The team are playing well.",correct:"are → is (team is singular)",options:["are → is (team is singular)","The → A","team → teams","well → good"]},
+ {q:"Find the error: Everyone have tried their best.",correct:"have → has",options:["have → has","Everyone → Everybody","tried → try","their → his"]},
+ {q:"Find the error: The jury have reached a verdict.",correct:"have → has",options:["have → has","The → A","reached → reach","verdict → decision"]},
+ {q:"Find the error: Five dollars are too much.",correct:"are → is",options:["are → is","Five → Five","dollars → dollar","much → many"]},
+ {q:"Find the error: There was many people at the party.",correct:"was → were",options:["was → were","There → Here","many → much","party → event"]},
+ {q:"Find the error: The rich is not always happy.",correct:"is → are",options:["is → are","The → A","rich → richer","always → ever"]},
+ {q:"Find the error: No news are good news.",correct:"are → is",options:["are → is","No → Any","good → better","news → information"]},
+ {q:"Find the error: Bread and butter are his breakfast.",correct:"are → is",options:["are → is","Bread → Breads","butter → butters","breakfast → meal"]},
+ {q:"Find the error: The committee have decided.",correct:"have → has",options:["have → has","The → A","committee → committees","decided → decide"]},
+ {q:"Find the error: Three-fourths of the work are done.",correct:"are → is",options:["are → is","Three-fourths → Three","work → works","done → finish"]},
+ {q:"Find the error: Neither he nor she are coming.",correct:"are → is",options:["are → is","Neither → Either","he → him","coming → come"]}];
+const Q2=[{q:"She ___ to school every day.",correct:"goes",options:["goes","go","gone","going"]},
+ {q:"They ___ cricket every Sunday.",correct:"play",options:["play","plays","played","playing"]},
+ {q:"He ___ two sisters.",correct:"has",options:["has","have","had","having"]},
+ {q:"The news ___ shocking today.",correct:"is",options:["is","are","was","were"]},
+ {q:"Mathematics ___ my favourite subject.",correct:"is",options:["is","are","was","were"]},
+ {q:"Each of the boys ___ a book.",correct:"has",options:["has","have","had","having"]},
+ {q:"Either of the girls ___ ready.",correct:"is",options:["is","are","was","were"]},
+ {q:"The team ___ playing well today.",correct:"is",options:["is","are","was","were"]},
+ {q:"Everyone ___ their best.",correct:"tries",options:["tries","try","tried","trying"]},
+ {q:"Neither he nor she ___ coming.",correct:"is",options:["is","are","was","were"]},
+ {q:"Five dollars ___ too much.",correct:"is",options:["is","are","was","were"]},
+ {q:"There ___ many people at the market.",correct:"were",options:["were","was","is","are"]},
+ {q:"The poor ___ not always unhappy.",correct:"are",options:["are","is","was","were"]},
+ {q:"No news ___ good news.",correct:"is",options:["is","are","was","were"]},
+ {q:"Bread and butter ___ his favourite breakfast.",correct:"is",options:["is","are","was","were"]},
+ {q:"The committee ___ made its decision.",correct:"has",options:["has","have","had","having"]},
+ {q:"He or she ___ going to present.",correct:"is",options:["is","are","was","were"]},
+ {q:"Neither of them ___ arrived yet.",correct:"has",options:["has","have","had","having"]},
+ {q:"The rich ___ not always happy.",correct:"are",options:["are","is","was","were"]},
+ {q:"Three-fourths of the work ___ done.",correct:"is",options:["is","are","was","were"]}];
+const Q3=[{q:"When subject is singular, the verb:",options:["Adds nothing","Adds -s/-es","Removes -s","Becomes plural"],correct:"Adds -s/-es"},
+ {q:"Collective nouns (team, class) take ___ verb.",options:["Plural","Singular","Either","Neither"],correct:"Singular"},
+ {q:"'Either/Neither' with singular noun takes:",options:["Plural verb","Singular verb","No verb","Either"],correct:"Singular verb"},
+ {q:"'The news is...' uses singular because:",options:["News is plural","News is uncountable/always singular","News is a person","Special rule"],correct:"News is uncountable/always singular"},
+ {q:"When two subjects joined by AND, use:",options:["Singular verb","Plural verb","Either","No verb"],correct:"Plural verb"},
+ {q:"'Bread and butter IS his breakfast.' This is because:",options:["Both are plural","They mean one thing together","Bread is singular","Butter is uncountable"],correct:"They mean one thing together"},
+ {q:"'Neither he nor she ___.' Verb agrees with:",options:["First subject","Closer subject","Both subjects","Either"],correct:"Closer subject"},
+ {q:"'The poor ARE not always unhappy.' 'The poor' is:",options:["Singular","Collective noun","Plural (refers to all poor people)","Abstract"],correct:"Plural (refers to all poor people)"},
+ {q:"'Five dollars IS too much.' Why singular?",options:["Dollar is singular","Five is odd","Amount/sum taken as one unit","Special rule"],correct:"Amount/sum taken as one unit"},
+ {q:"'Each/Every/Either/Neither' always take:",options:["Plural verb","Singular verb","Past verb","No verb"],correct:"Singular verb"},
+ {q:"'Mathematics IS my subject.' Why singular?",options:["Math is easy","Subjects end in -s but are singular","Math is plural","Special rule"],correct:"Subjects end in -s but are singular"},
+ {q:"She and he ___ going.",options:["is","are","was","were"],correct:"are"},
+ {q:"'The committee has decided.' Committee is:",options:["Plural","Singular collective noun","Uncountable","Abstract"],correct:"Singular collective noun"},
+ {q:"'There were many people.' Subject is:",options:["There","were","many","people"],correct:"people"},
+ {q:"Which is CORRECT?",options:["Everyone have come.","Everyone has come.","Everyone are come.","Everyone came have."],correct:"Everyone has come."},
+ {q:"Neither of the students ___ passed.",options:["have","has","had","having"],correct:"has"},
+ {q:"'OR / NOR' — verb agrees with:",options:["First subject","Last/nearer subject","Both","Either"],correct:"Last/nearer subject"},
+ {q:"Which is WRONG?",options:["She goes to school.","They play cricket.","He have two cats.","We are happy."],correct:"He have two cats."},
+ {q:"'The jury has reached.' Why has?",options:["Jury is plural","Jury is a collective noun (singular)","Jury is abstract","Special rule"],correct:"Jury is a collective noun (singular)"},
+ {q:"Which is CORRECT?",options:["The news are bad.","The news is bad.","The news were bad.","The news have been bad."],correct:"The news is bad."}];
+const BQ=[{q:"Find error: She go to school.",correct:"go → goes",options:["go → goes","She → They","school → college","every → all"]},
+ {q:"The news ___ shocking.",correct:"is",options:["is","are","was","were"]},
+ {q:"Neither of them ___ arrived.",correct:"has",options:["has","have","had","having"]},
+ {q:"Collective nouns take ___ verb.",correct:"Singular",options:["Singular","Plural","Either","Neither"]},
+ {q:"She and he ___ going.",correct:"are",options:["are","is","was","were"]},
+ {q:"'Bread and butter IS.' Why singular?",correct:"They mean one unit together",options:["They mean one unit together","Both are uncountable","Bread is singular","Special rule"]},
+ {q:"Which is CORRECT?",correct:"Everyone has come.",options:["Everyone has come.","Everyone have come.","Everyone are come.","Everyone came have."]},
+ {q:"Five dollars ___ too much.",correct:"is",options:["is","are","was","were"]},
+ {q:"Neither he nor she ___ coming.",correct:"is",options:["is","are","was","were"]},
+ {q:"'Each/Every' always takes:",correct:"Singular verb",options:["Singular verb","Plural verb","Past verb","No verb"]}];
+function goBack(){window.location.href="/grammar";}
+function sh(a){return[...a].sort(()=>Math.random()-.5);}
+let SXP=0,SS=0,CA=0,AS=[null,null,null,null],CQ=0,AX=[0,0,0,0],AN=false;
+let S1,S2,S3,SB;
+function init(){S1=sh(Q1).slice(0,10);S2=sh(Q2).slice(0,10);S3=sh(Q3).slice(0,10);SB=[...BQ];ren();}
+function sw(i){if(i===3&&AS.slice(0,3).some(x=>x===null)){alert("⚠️ Complete all 3 activities first!");return;}CA=i;CQ=0;AN=false;updT();ren();}
+function updT(){document.querySelectorAll(".tab").forEach((t,i)=>{t.className="tab"+(i===CA?" active":AS[i]!==null?" done":"");});}
+function updH(){document.getElementById("XB").textContent="✨ "+SXP+" XP";document.getElementById("SB").textContent="⭐ "+SS+" Stars";updT();}
+function xp(m){const p=document.getElementById("XP");p.textContent=m;p.classList.add("show");setTimeout(()=>p.classList.remove("show"),1200);}
+function ren(){const a=document.getElementById("AA");if(CA===0)r1(a);else if(CA===1)r2(a);else if(CA===2)r3(a);else rb(a);updH();}
+function sRes(a,ai){
+  var s=AX[ai],mx=ai===3?20:10,pc=Math.round(s/mx*100);
+  var st=pc>=90?"⭐⭐⭐":pc>=60?"⭐⭐":"⭐";
+  var ad=AS.every(function(x){return x!==null;});
+  var emoji=pc>=90?"🏆":pc>=60?"🎉":"💪";
+  var html='<div class="res">';
+  html+='<div class="re">'+emoji+'</div>';
+  html+='<div class="rt">'+LBLS[ai]+' Complete! '+st+'</div>';
+  html+='<div class="rs">'+s+'/'+mx+' XP earned</div>';
+  html+='<div class="rx">+'+s+' XP 🌟</div>';
+  if(ad){
+    html+='<div style="background:linear-gradient(135deg,#ffd700,#ff8c00);border-radius:16px;padding:16px;margin:16px 0;text-align:center">';
+    html+='<h2 style="color:#1a1a2e">🎊 '+NN+' Mastered!</h2>';
+    html+='<p style="color:rgba(0,0,0,.7)">Total: '+SXP+' XP!</p></div>';
+  }
+  html+='<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">';
+  if(ai<2&&AS[ai+1]===null) html+='<button class="nxt" onclick="sw('+(ai+1)+')">Next Activity →</button>';
+  if(ai===2&&AS[3]===null) html+='<button class="nxt" onclick="sw(3)" style="background:linear-gradient(135deg,#e84393,#d63031)">👾 Boss Level!</button>';
+  html+='<button class="nxt" onclick="goBack()" style="background:rgba(255,255,255,.2)">← Back to Galaxy</button>';
+  html+='</div></div>';
+  a.innerHTML=html;
+}
+async function savP(ai){try{await fetch("/grammar/save-progress",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({xp:AX[ai],correct:AX[ai],total:10,activity:NID+"_a"+ai,topic:NN,wrong_topics:[]})});}catch(e){}updH();}
+function mR(a,data,ai,t,s){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const q=data[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};g.appendChild(b);});}
+function bR(a,data,ai,t,s,key){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const rd=data[CQ];const words=sh(rd.words);const pc=Math.round(CQ/10*100);const cor=rd[key||"noun"];
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Round ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qi">${rd.q}</div><div class="bar" id="BA"></div><div class="fb" id="FB"></div>`;
+const ar=document.getElementById("BA");const cls=["#74b9ff","#a29bfe","#fd79a8","#fdcb6e","#55efc4","#ff7675","#e17055","#00cec9"];let dn=false;
+words.forEach((w,i)=>{const b=document.createElement("div");b.className="bub";const sz=50+w.length*4;b.style.cssText=`width:${sz}px;height:${sz}px;left:${3+i*18}%;background:${cls[i%cls.length]};animation-duration:${2+Math.random()*2}s;animation-delay:${i*.15}s;`;b.textContent=w;
+b.onclick=()=>{if(dn)return;dn=true;const fb=document.getElementById("FB");if(w===cor){b.style.transform="scale(2)";b.style.opacity="0";AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.style.background="#d63031";fb.textContent=`❌ Answer was "${cor}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{dn=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};ar.appendChild(b);});}
+function rb(a){if(CQ>=10){sRes(a,3);return;}const q=SB[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">👾 Boss Level</div><div class="bbadge">⚡ 2 XP per question</div><div class="as">Mixed challenge — prove you master ${NN}!</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[3]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[3]+=2;SXP+=2;SS+=2;xp("+2 XP 🔥");fb.textContent="✅ Boss move! +2 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[3]=AX[3];savP(3);}rb(document.getElementById("AA"));},1400);};g.appendChild(b);});}
+function r1(a){mR(a,S1,0,'🕵️ Error Spotter','Find the subject-verb agreement error in each sentence!');}
+function r2(a){mR(a,S2,1,'✏️ Fill in the Blank','Choose the correct verb form to match the subject.');}
+function r3(a){mR(a,S3,2,'❓ Agreement MCQ','Test your subject-verb agreement knowledge!');}
+init();
+</script></body></html>

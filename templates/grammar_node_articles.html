@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Articles Planet - Grammar Galaxy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Comic Sans MS",Arial,sans-serif;background:linear-gradient(135deg,#0d1b2a,#2a1e05,#1a1205);min-height:100vh;padding:20px;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto}
+.nh{background:linear-gradient(135deg,#fdcb6e,#e17055);border-radius:22px;padding:22px 28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 8px 32px rgba(253,203,110,.4)}
+.ntw{display:flex;align-items:center;gap:14px}
+.ni{font-size:48px}.nn{font-size:26px;font-weight:bold;color:white}
+.nd{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sr{display:flex;gap:10px}
+.sb{background:rgba(255,255,255,.2);padding:6px 14px;border-radius:12px;color:white;font-size:14px;font-weight:bold}
+.bb{background:rgba(255,255,255,.2);color:white;border:none;padding:8px 18px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.bb:hover{background:rgba(255,255,255,.35)}
+.tabs{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.tab{flex:1;min-width:160px;padding:14px 12px;border-radius:16px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:14px;font-weight:bold;cursor:pointer;transition:all .3s;text-align:center;font-family:inherit}
+.tab:hover{background:rgba(255,255,255,.15);color:white}
+.tab.active{background:linear-gradient(135deg,#fdcb6e,#e17055);color:white;border-color:#fdcb6e;box-shadow:0 4px 16px rgba(253,203,110,.4)}
+.tab.done{border-color:#ffd700;color:#ffd700}
+.tab.done::after{content:" ✓"}
+.aa{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;min-height:400px}
+.at{font-size:22px;font-weight:bold;color:#ffd700;margin-bottom:6px}
+.as{color:rgba(255,255,255,.55);font-size:13px;margin-bottom:20px}
+.pw{margin-bottom:20px}.pt{background:rgba(255,255,255,.12);height:10px;border-radius:5px;overflow:hidden}
+.pf{background:linear-gradient(90deg,#fdcb6e,#ffd700);height:100%;border-radius:5px;transition:width .5s}
+.pl{color:rgba(255,255,255,.5);font-size:12px;margin-top:4px}
+.qb{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;font-size:18px;color:white;text-align:center;margin-bottom:20px;line-height:1.7}
+.blank{color:#ffd700;font-weight:bold;font-size:22px}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.opt{padding:14px 16px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:white;font-size:15px;font-family:inherit;font-weight:bold;border-radius:14px;cursor:pointer;transition:all .3s;text-align:left}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.opt:disabled{cursor:not-allowed}
+.opt.ok{background:linear-gradient(135deg,#00b894,#00cec9)!important;border-color:#00cec9!important}
+.opt.no{background:linear-gradient(135deg,#ff7675,#d63031)!important;border-color:#d63031!important}
+.fb{padding:12px 18px;border-radius:12px;font-size:15px;font-weight:bold;margin-top:12px;text-align:center;display:none}
+.fb.show{display:block}.fb.ok{background:rgba(0,184,148,.25);color:#00b894;border:1px solid #00b894}
+.fb.no{background:rgba(255,118,117,.25);color:#ff7675;border:1px solid #ff7675}
+.xpp{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;font-size:32px;font-weight:bold;padding:20px 40px;border-radius:20px;z-index:9999;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.xpp.show{transform:translate(-50%,-50%) scale(1)}
+.res{text-align:center;padding:30px 0}
+.re{font-size:72px;margin-bottom:16px}.rt{font-size:26px;font-weight:bold;color:#ffd700;margin-bottom:10px}
+.rs{font-size:17px;color:rgba(255,255,255,.8);margin-bottom:16px}
+.rx{display:inline-block;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;padding:10px 28px;border-radius:16px;font-size:22px;font-weight:bold;margin-bottom:20px}
+.nxt{background:linear-gradient(135deg,#fdcb6e,#e17055);color:white;border:none;padding:12px 28px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;margin:6px;transition:transform .2s}
+.nxt:hover{transform:scale(1.04)}
+.bbadge{display:inline-block;background:linear-gradient(135deg,#e84393,#d63031);color:white;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:12px}
+.bar{position:relative;background:rgba(0,0,0,.3);border-radius:16px;height:320px;margin-bottom:16px;border:2px solid rgba(255,255,255,.1)}
+.bub{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:white;text-align:center;padding:4px;cursor:pointer;user-select:none;animation:rise linear forwards}
+@keyframes rise{from{bottom:-60px}to{bottom:110%}}
+.bub:hover{transform:scale(1.1)}
+.qi{background:rgba(255,255,255,.1);border-radius:12px;padding:14px;font-size:16px;color:white;text-align:center;margin-bottom:14px;font-weight:bold}
+.dz{min-height:54px;border:2px dashed rgba(255,255,255,.3);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wt{padding:9px 14px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px;transition:all .2s}
+.wt:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+.wt.used{opacity:.3;pointer-events:none}
+.tc{padding:9px 14px;background:linear-gradient(135deg,#fdcb6e,#e17055);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px}
+</style></head><body>
+<div class="container">
+<div class="nh">
+  <div class="ntw"><div class="ni">📰</div><div><div class="nn">Articles Planet</div><div class="nd">a, an, the — the tiny but mighty words!</div></div></div>
+  <div class="hr"><div class="sr"><div class="sb" id="XB">✨ 0 XP</div><div class="sb" id="SB">⭐ 0 Stars</div></div><a class="bb" href="/grammar">← Back to Galaxy</a></div>
+</div>
+<div class="tabs">
+  <div class="tab active" id="T0" onclick="sw(0)">✏️ Activity 1<br><small>Fill in the Blank</small></div>
+  <div class="tab" id="T1" onclick="sw(1)">❓ Activity 2<br><small>Article MCQ</small></div>
+  <div class="tab" id="T2" onclick="sw(2)">🎯 Activity 3<br><small>Article Pop!</small></div>
+  <div class="tab" id="T3" onclick="sw(3)">👾 Boss Level<br><small>Mix Challenge</small></div>
+</div>
+<div class="aa" id="AA"></div>
+</div>
+<div class="xpp" id="XP"></div>
+<script>
+const NID="articles",NN="Articles";
+const LBLS=["✏️ Fill in the Blank","❓ Article MCQ","🎯 Article Pop!","👾 Boss Level"];
+const Q1=[{q:"I saw ___ elephant at the zoo.",correct:"an",options:["an","a","the","no article"]},
+ {q:"She is ___ best student in class.",correct:"the",options:["the","a","an","no article"]},
+ {q:"He bought ___ new car yesterday.",correct:"a",options:["a","an","the","no article"]},
+ {q:"___ sun rises in the east.",correct:"The",options:["The","A","An","No article"]},
+ {q:"She wants to be ___ engineer.",correct:"an",options:["an","a","the","no article"]},
+ {q:"We went to ___ park after school.",correct:"the",options:["the","a","an","no article"]},
+ {q:"He found ___ old coin in the garden.",correct:"an",options:["an","a","the","no article"]},
+ {q:"___ gold is a precious metal.",correct:"No article",options:["No article","The","A","An"]},
+ {q:"She plays ___ piano very well.",correct:"the",options:["the","a","an","no article"]},
+ {q:"I saw ___ movie last night.",correct:"a",options:["a","an","the","no article"]},
+ {q:"He is ___ honest man.",correct:"an",options:["an","a","the","no article"]},
+ {q:"We need ___ umbrella today.",correct:"an",options:["an","a","the","no article"]},
+ {q:"___ Pacific Ocean is the largest ocean.",correct:"The",options:["The","A","An","No article"]},
+ {q:"She is learning ___ French.",correct:"No article",options:["No article","The","A","An"]},
+ {q:"He scored ___ goal in ___ last minute.",correct:"a, the",options:["a, the","an, a","the, a","a, a"]},
+ {q:"___ Eiffel Tower is in Paris.",correct:"The",options:["The","A","An","No article"]},
+ {q:"We need ___ egg for this recipe.",correct:"an",options:["an","a","the","no article"]},
+ {q:"This is ___ interesting book.",correct:"an",options:["an","a","the","no article"]},
+ {q:"She is ___ doctor.",correct:"a",options:["a","an","the","no article"]},
+ {q:"___ Amazon River is in South America.",correct:"The",options:["The","A","An","No article"]}];
+const Q2=[{q:"Which article is used before a vowel sound?",options:["a","an","the","no article"],correct:"an"},
+ {q:"Which article is used for specific nouns?",options:["a","an","the","none"],correct:"the"},
+ {q:"'A' and 'an' are ___ articles.",options:["Definite","Indefinite","Demonstrative","Possessive"],correct:"Indefinite"},
+ {q:"'The' is a ___ article.",options:["Definite","Indefinite","Demonstrative","Personal"],correct:"Definite"},
+ {q:"Which sentence is CORRECT?",options:["She is a engineer.","She is an engineer.","She is the engineer.","She is engineer."],correct:"She is an engineer."},
+ {q:"We don't use articles before:",options:["Names of rivers","Countries (generally)","Specific places","Famous buildings"],correct:"Countries (generally)"},
+ {q:"She plays ___ guitar.",options:["a","an","the","no article"],correct:"the"},
+ {q:"He is ___ MBA student.",options:["a","an","the","no article"],correct:"an"},
+ {q:"Which does NOT need an article?",options:["The Nile","A dog","Honesty","An apple"],correct:"Honesty"},
+ {q:"___ Himalayas are in India.",options:["A","An","The","No article"],correct:"The"},
+ {q:"'An hour' uses 'an' because:",options:["'h' is a consonant","'h' is silent here","It's a special rule","'hour' starts with a vowel sound"],correct:"'hour' starts with a vowel sound"},
+ {q:"She visited ___ UK last year.",options:["a","an","the","no article"],correct:"the"},
+ {q:"I need ___ advice.",options:["a","an","the","no article"],correct:"no article"},
+ {q:"Which CORRECTLY uses 'a'?",options:["A apple","A honest man","A unicorn","A hour"],correct:"A unicorn"},
+ {q:"'A university' uses 'a' because:",options:["University is long","It starts with a vowel","'U' here sounds like 'yu'","It's a special rule"],correct:"'U' here sounds like 'yu'"},
+ {q:"We use 'the' before:",options:["Abstract nouns","Uncountable nouns generally","Unique things (sun, moon)","All plural nouns"],correct:"Unique things (sun, moon)"},
+ {q:"Which sentence omits the article correctly?",options:["I like the music.","She plays a piano.","Gold is precious.","He is the honest."],correct:"Gold is precious."},
+ {q:"We had ___ excellent time.",options:["a","an","the","no article"],correct:"an"},
+ {q:"He is ___ European.",options:["a","an","the","no article"],correct:"a"},
+ {q:"She is reading ___ interesting novel.",options:["a","an","the","no article"],correct:"an"}];
+const Q3=[{q:"Pop the CORRECT article usage!",words:["A elephant","An elephant","The elephant","Elephant"],noun:"An elephant"},
+ {q:"Pop the CORRECT article usage!",words:["A honest man","An honest man","The honest man","Honest man"],noun:"An honest man"},
+ {q:"Pop the CORRECT article usage!",words:["The sun","A sun","An sun","Sun"],noun:"The sun"},
+ {q:"Pop the CORRECT article usage!",words:["A umbrella","An umbrella","The umbrella","Umbrella"],noun:"An umbrella"},
+ {q:"Pop the CORRECT article usage!",words:["A unicorn","An unicorn","The unicorn","Unicorn"],noun:"A unicorn"},
+ {q:"Pop the CORRECT article usage!",words:["A hour","An hour","The hour","Hour"],noun:"An hour"},
+ {q:"Pop the CORRECT article usage!",words:["A apple","An apple","The apple","Apple"],noun:"An apple"},
+ {q:"Pop the CORRECT article usage!",words:["The gold","A gold","An gold","Gold"],noun:"Gold"},
+ {q:"Pop the CORRECT article usage!",words:["A European","An European","The European","European"],noun:"A European"},
+ {q:"Pop the CORRECT article usage!",words:["She plays guitar","She plays a guitar","She plays an guitar","She plays the guitar"],noun:"She plays the guitar"},
+ {q:"Pop the CORRECT article usage!",words:["A MBA","An MBA","The MBA","MBA"],noun:"An MBA"},
+ {q:"Pop the CORRECT article usage!",words:["A interesting book","An interesting book","The interesting book","Interesting book"],noun:"An interesting book"},
+ {q:"Pop the CORRECT article usage!",words:["He is doctor","He is a doctor","He is an doctor","He is the doctor"],noun:"He is a doctor"},
+ {q:"Pop the CORRECT article usage!",words:["I need a advice","I need an advice","I need the advice","I need advice"],noun:"I need advice"},
+ {q:"Pop the CORRECT article usage!",words:["A Nile","An Nile","The Nile","Nile River"],noun:"The Nile"},
+ {q:"Pop the CORRECT article usage!",words:["A egg","An egg","The eggs","Egg"],noun:"An egg"},
+ {q:"Pop the CORRECT article usage!",words:["I had a good time","I had an good time","I had the good time","I had good time"],noun:"I had a good time"},
+ {q:"Pop the CORRECT article usage!",words:["She is best student","She is a best student","She is an best student","She is the best student"],noun:"She is the best student"},
+ {q:"Pop the CORRECT article usage!",words:["He is a engineer","He is an engineer","He is the engineer","He is engineer"],noun:"He is an engineer"},
+ {q:"Pop the CORRECT article usage!",words:["A old coin","An old coin","The old coin","Old coin"],noun:"An old coin"}];
+const BQ=[{q:"I saw ___ elephant at the zoo.",correct:"an",options:["an","a","the","no article"]},
+ {q:"Which sentence is CORRECT?",correct:"She is an engineer.",options:["She is an engineer.","She is a engineer.","She is the engineer.","She is engineer."]},
+ {q:"We use 'the' before which?",correct:"The Pacific Ocean",options:["The Pacific Ocean","A France","An India","No article USA"]},
+ {q:"'A university' uses 'a' because U sounds like:",correct:"yu",options:["yu","oo","ah","eh"]},
+ {q:"Gold is precious. — Why no article before Gold?",correct:"Uncountable/abstract nouns don't need article",options:["Uncountable/abstract nouns don't need article","Gold is a verb","Gold is plural","Gold is a pronoun"]},
+ {q:"She plays ___ guitar.",correct:"the",options:["the","a","an","no article"]},
+ {q:"He is ___ MBA student.",correct:"an",options:["an","a","the","no article"]},
+ {q:"___ Himalayas are in India.",correct:"The",options:["The","A","An","No article"]},
+ {q:"'An hour' uses 'an' because:",correct:"hour starts with a vowel sound",options:["hour starts with a vowel sound","h is always silent","it is a rule","hour is long"]},
+ {q:"Which CORRECTLY uses 'a'?",correct:"A unicorn",options:["A unicorn","A apple","A hour","A engineer"]}];
+function goBack(){window.location.href="/grammar";}
+function sh(a){return[...a].sort(()=>Math.random()-.5);}
+let SXP=0,SS=0,CA=0,AS=[null,null,null,null],CQ=0,AX=[0,0,0,0],AN=false;
+let S1,S2,S3,SB;
+function init(){S1=sh(Q1).slice(0,10);S2=sh(Q2).slice(0,10);S3=sh(Q3).slice(0,10);SB=[...BQ];ren();}
+function sw(i){if(i===3&&AS.slice(0,3).some(x=>x===null)){alert("⚠️ Complete all 3 activities first!");return;}CA=i;CQ=0;AN=false;updT();ren();}
+function updT(){document.querySelectorAll(".tab").forEach((t,i)=>{t.className="tab"+(i===CA?" active":AS[i]!==null?" done":"");});}
+function updH(){document.getElementById("XB").textContent="✨ "+SXP+" XP";document.getElementById("SB").textContent="⭐ "+SS+" Stars";updT();}
+function xp(m){const p=document.getElementById("XP");p.textContent=m;p.classList.add("show");setTimeout(()=>p.classList.remove("show"),1200);}
+function ren(){const a=document.getElementById("AA");if(CA===0)r1(a);else if(CA===1)r2(a);else if(CA===2)r3(a);else rb(a);updH();}
+function sRes(a,ai){
+  var s=AX[ai],mx=ai===3?20:10,pc=Math.round(s/mx*100);
+  var st=pc>=90?"⭐⭐⭐":pc>=60?"⭐⭐":"⭐";
+  var ad=AS.every(function(x){return x!==null;});
+  var emoji=pc>=90?"🏆":pc>=60?"🎉":"💪";
+  var html='<div class="res">';
+  html+='<div class="re">'+emoji+'</div>';
+  html+='<div class="rt">'+LBLS[ai]+' Complete! '+st+'</div>';
+  html+='<div class="rs">'+s+'/'+mx+' XP earned</div>';
+  html+='<div class="rx">+'+s+' XP 🌟</div>';
+  if(ad){
+    html+='<div style="background:linear-gradient(135deg,#ffd700,#ff8c00);border-radius:16px;padding:16px;margin:16px 0;text-align:center">';
+    html+='<h2 style="color:#1a1a2e">🎊 '+NN+' Mastered!</h2>';
+    html+='<p style="color:rgba(0,0,0,.7)">Total: '+SXP+' XP!</p></div>';
+  }
+  html+='<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">';
+  if(ai<2&&AS[ai+1]===null) html+='<button class="nxt" onclick="sw('+(ai+1)+')">Next Activity →</button>';
+  if(ai===2&&AS[3]===null) html+='<button class="nxt" onclick="sw(3)" style="background:linear-gradient(135deg,#e84393,#d63031)">👾 Boss Level!</button>';
+  html+='<button class="nxt" onclick="goBack()" style="background:rgba(255,255,255,.2)">← Back to Galaxy</button>';
+  html+='</div></div>';
+  a.innerHTML=html;
+}
+async function savP(ai){try{await fetch("/grammar/save-progress",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({xp:AX[ai],correct:AX[ai],total:10,activity:NID+"_a"+ai,topic:NN,wrong_topics:[]})});}catch(e){}updH();}
+function mR(a,data,ai,t,s){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const q=data[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};g.appendChild(b);});}
+function bR(a,data,ai,t,s,key){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const rd=data[CQ];const words=sh(rd.words);const pc=Math.round(CQ/10*100);const cor=rd[key||"noun"];
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Round ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qi">${rd.q}</div><div class="bar" id="BA"></div><div class="fb" id="FB"></div>`;
+const ar=document.getElementById("BA");const cls=["#74b9ff","#a29bfe","#fd79a8","#fdcb6e","#55efc4","#ff7675","#e17055","#00cec9"];let dn=false;
+words.forEach((w,i)=>{const b=document.createElement("div");b.className="bub";const sz=50+w.length*4;b.style.cssText=`width:${sz}px;height:${sz}px;left:${3+i*18}%;background:${cls[i%cls.length]};animation-duration:${2+Math.random()*2}s;animation-delay:${i*.15}s;`;b.textContent=w;
+b.onclick=()=>{if(dn)return;dn=true;const fb=document.getElementById("FB");if(w===cor){b.style.transform="scale(2)";b.style.opacity="0";AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.style.background="#d63031";fb.textContent=`❌ Answer was "${cor}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{dn=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};ar.appendChild(b);});}
+function rb(a){if(CQ>=10){sRes(a,3);return;}const q=SB[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">👾 Boss Level</div><div class="bbadge">⚡ 2 XP per question</div><div class="as">Mixed challenge — prove you master ${NN}!</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[3]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[3]+=2;SXP+=2;SS+=2;xp("+2 XP 🔥");fb.textContent="✅ Boss move! +2 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[3]=AX[3];savP(3);}rb(document.getElementById("AA"));},1400);};g.appendChild(b);});}
+function r1(a){mR(a,S1,0,'✏️ Fill in the Blank','Choose the correct article: a, an, or the.');}
+function r2(a){mR(a,S2,1,'❓ Article MCQ','Test your knowledge of articles!');}
+function r3(a){bR(a,S3,2,'🎯 Article Pop!','Pop the CORRECTLY used article phrase!','noun');}
+init();
+</script></body></html>

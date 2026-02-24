@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Present Tense Planet - Grammar Galaxy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Comic Sans MS",Arial,sans-serif;background:linear-gradient(135deg,#0d1b2a,#0a1628,#050e1a);min-height:100vh;padding:20px;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto}
+.nh{background:linear-gradient(135deg,#74b9ff,#0984e3);border-radius:22px;padding:22px 28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 8px 32px rgba(116,185,255,.4)}
+.ntw{display:flex;align-items:center;gap:14px}
+.ni{font-size:48px}.nn{font-size:26px;font-weight:bold;color:white}
+.nd{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sr{display:flex;gap:10px}
+.sb{background:rgba(255,255,255,.2);padding:6px 14px;border-radius:12px;color:white;font-size:14px;font-weight:bold}
+.bb{background:rgba(255,255,255,.2);color:white;border:none;padding:8px 18px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.bb:hover{background:rgba(255,255,255,.35)}
+.tabs{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.tab{flex:1;min-width:160px;padding:14px 12px;border-radius:16px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:14px;font-weight:bold;cursor:pointer;transition:all .3s;text-align:center;font-family:inherit}
+.tab:hover{background:rgba(255,255,255,.15);color:white}
+.tab.active{background:linear-gradient(135deg,#74b9ff,#0984e3);color:white;border-color:#74b9ff;box-shadow:0 4px 16px rgba(116,185,255,.4)}
+.tab.done{border-color:#ffd700;color:#ffd700}
+.tab.done::after{content:" ✓"}
+.aa{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;min-height:400px}
+.at{font-size:22px;font-weight:bold;color:#ffd700;margin-bottom:6px}
+.as{color:rgba(255,255,255,.55);font-size:13px;margin-bottom:20px}
+.pw{margin-bottom:20px}.pt{background:rgba(255,255,255,.12);height:10px;border-radius:5px;overflow:hidden}
+.pf{background:linear-gradient(90deg,#74b9ff,#ffd700);height:100%;border-radius:5px;transition:width .5s}
+.pl{color:rgba(255,255,255,.5);font-size:12px;margin-top:4px}
+.qb{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;font-size:18px;color:white;text-align:center;margin-bottom:20px;line-height:1.7}
+.blank{color:#ffd700;font-weight:bold;font-size:22px}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.opt{padding:14px 16px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:white;font-size:15px;font-family:inherit;font-weight:bold;border-radius:14px;cursor:pointer;transition:all .3s;text-align:left}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.opt:disabled{cursor:not-allowed}
+.opt.ok{background:linear-gradient(135deg,#00b894,#00cec9)!important;border-color:#00cec9!important}
+.opt.no{background:linear-gradient(135deg,#ff7675,#d63031)!important;border-color:#d63031!important}
+.fb{padding:12px 18px;border-radius:12px;font-size:15px;font-weight:bold;margin-top:12px;text-align:center;display:none}
+.fb.show{display:block}.fb.ok{background:rgba(0,184,148,.25);color:#00b894;border:1px solid #00b894}
+.fb.no{background:rgba(255,118,117,.25);color:#ff7675;border:1px solid #ff7675}
+.xpp{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;font-size:32px;font-weight:bold;padding:20px 40px;border-radius:20px;z-index:9999;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.xpp.show{transform:translate(-50%,-50%) scale(1)}
+.res{text-align:center;padding:30px 0}
+.re{font-size:72px;margin-bottom:16px}.rt{font-size:26px;font-weight:bold;color:#ffd700;margin-bottom:10px}
+.rs{font-size:17px;color:rgba(255,255,255,.8);margin-bottom:16px}
+.rx{display:inline-block;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;padding:10px 28px;border-radius:16px;font-size:22px;font-weight:bold;margin-bottom:20px}
+.nxt{background:linear-gradient(135deg,#74b9ff,#0984e3);color:white;border:none;padding:12px 28px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;margin:6px;transition:transform .2s}
+.nxt:hover{transform:scale(1.04)}
+.bbadge{display:inline-block;background:linear-gradient(135deg,#e84393,#d63031);color:white;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:12px}
+.bar{position:relative;background:rgba(0,0,0,.3);border-radius:16px;height:320px;margin-bottom:16px;border:2px solid rgba(255,255,255,.1)}
+.bub{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:white;text-align:center;padding:4px;cursor:pointer;user-select:none;animation:rise linear forwards}
+@keyframes rise{from{bottom:-60px}to{bottom:110%}}
+.bub:hover{transform:scale(1.1)}
+.qi{background:rgba(255,255,255,.1);border-radius:12px;padding:14px;font-size:16px;color:white;text-align:center;margin-bottom:14px;font-weight:bold}
+.dz{min-height:54px;border:2px dashed rgba(255,255,255,.3);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wt{padding:9px 14px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px;transition:all .2s}
+.wt:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+.wt.used{opacity:.3;pointer-events:none}
+.tc{padding:9px 14px;background:linear-gradient(135deg,#74b9ff,#0984e3);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px}
+</style></head><body>
+<div class="container">
+<div class="nh">
+  <div class="ntw"><div class="ni">🌅</div><div><div class="nn">Present Tense Planet</div><div class="nd">Simple, Continuous, Perfect — happening NOW!</div></div></div>
+  <div class="hr"><div class="sr"><div class="sb" id="XB">✨ 0 XP</div><div class="sb" id="SB">⭐ 0 Stars</div></div><a class="bb" href="/grammar">← Back to Galaxy</a></div>
+</div>
+<div class="tabs">
+  <div class="tab active" id="T0" onclick="sw(0)">✏️ Activity 1<br><small>Fill in Blank</small></div>
+  <div class="tab" id="T1" onclick="sw(1)">🎯 Activity 2<br><small>Tense Bubble Pop</small></div>
+  <div class="tab" id="T2" onclick="sw(2)">❓ Activity 3<br><small>Tense MCQ</small></div>
+  <div class="tab" id="T3" onclick="sw(3)">👾 Boss Level<br><small>Mix Challenge</small></div>
+</div>
+<div class="aa" id="AA"></div>
+</div>
+<div class="xpp" id="XP"></div>
+<script>
+const NID="present_tense",NN="Present Tense";
+const LBLS=["✏️ Fill in Blank","🎯 Tense Bubble Pop","❓ Tense MCQ","👾 Boss Level"];
+const Q1=[{q:"She ___ to school every day.",correct:"goes",options:["goes","went","is going","has gone"]},
+ {q:"They ___ football right now.",correct:"are playing",options:["are playing","play","played","have played"]},
+ {q:"I ___ my homework already.",correct:"have finished",options:["have finished","finish","finished","am finishing"]},
+ {q:"He ___ TV every evening.",correct:"watches",options:["watches","watched","is watching","has watched"]},
+ {q:"We ___ lunch at this moment.",correct:"are having",options:["are having","have","had","have had"]},
+ {q:"The train ___ at 9am every day.",correct:"leaves",options:["leaves","left","is leaving","has left"]},
+ {q:"She ___ in Mumbai for five years.",correct:"has lived",options:["has lived","lives","lived","is living"]},
+ {q:"I ___ the Eiffel Tower once.",correct:"have seen",options:["have seen","see","saw","am seeing"]},
+ {q:"They ___ chess now.",correct:"are playing",options:["are playing","play","played","have played"]},
+ {q:"He ___ always ___ his vegetables.",correct:"has/eaten",options:["has/eaten","is/eating","was/eating","had/eaten"]},
+ {q:"Water ___ at 100°C.",correct:"boils",options:["boils","is boiling","has boiled","boiled"]},
+ {q:"She ___ her keys again!",correct:"has lost",options:["has lost","loses","lost","is losing"]},
+ {q:"The children ___ in the garden.",correct:"are playing",options:["are playing","play","played","have played"]},
+ {q:"I ___ English since 2015.",correct:"have been learning",options:["have been learning","learn","am learning","learned"]},
+ {q:"He ___ his teeth every morning.",correct:"brushes",options:["brushes","brush","is brushing","has brushed"]},
+ {q:"We ___ the project so far.",correct:"have completed",options:["have completed","complete","are completing","completed"]},
+ {q:"She ___ a letter right now.",correct:"is writing",options:["is writing","writes","wrote","has written"]},
+ {q:"Birds ___ south in winter.",correct:"fly",options:["fly","are flying","have flown","flew"]},
+ {q:"He ___ in this company for 3 years.",correct:"has worked",options:["has worked","works","worked","is working"]},
+ {q:"I ___ coffee every morning.",correct:"drink",options:["drink","am drinking","have drunk","drank"]}];
+const Q2=[{q:"Pop the PRESENT TENSE sentence!",words:["She sings","She sang","She will sing","She had sung"],noun:"She sings"},
+ {q:"Pop the PRESENT CONTINUOUS sentence!",words:["He is eating","He ate","He will eat","He had eaten"],noun:"He is eating"},
+ {q:"Pop the PRESENT PERFECT sentence!",words:["I have seen","I saw","I will see","I was seeing"],noun:"I have seen"},
+ {q:"Pop the SIMPLE PRESENT sentence!",words:["Dogs bark","Dogs barked","Dogs will bark","Dogs were barking"],noun:"Dogs bark"},
+ {q:"Pop the PRESENT CONTINUOUS sentence!",words:["She is running","She ran","She will run","She has run"],noun:"She is running"},
+ {q:"Pop the PRESENT PERFECT sentence!",words:["We have arrived","We arrived","We will arrive","We were arriving"],noun:"We have arrived"},
+ {q:"Pop the SIMPLE PRESENT sentence!",words:["Water boils","Water boiled","Water will boil","Water was boiling"],noun:"Water boils"},
+ {q:"Pop the PRESENT CONTINUOUS sentence!",words:["They are watching","They watched","They will watch","They had watched"],noun:"They are watching"},
+ {q:"Pop the PRESENT PERFECT sentence!",words:["He has finished","He finished","He will finish","He was finishing"],noun:"He has finished"},
+ {q:"Pop the SIMPLE PRESENT sentence!",words:["The sun rises","The sun rose","The sun will rise","The sun was rising"],noun:"The sun rises"},
+ {q:"Pop the PRESENT CONTINUOUS sentence!",words:["I am reading","I read","I will read","I had read"],noun:"I am reading"},
+ {q:"Pop the PRESENT PERFECT sentence!",words:["She has lost","She lost","She will lose","She was losing"],noun:"She has lost"},
+ {q:"Pop the SIMPLE PRESENT sentence!",words:["Cats meow","Cats meowed","Cats will meow","Cats were meowing"],noun:"Cats meow"},
+ {q:"Pop the PRESENT CONTINUOUS sentence!",words:["We are cooking","We cooked","We will cook","We had cooked"],noun:"We are cooking"},
+ {q:"Pop the PRESENT PERFECT sentence!",words:["I have eaten","I ate","I will eat","I was eating"],noun:"I have eaten"},
+ {q:"Pop the SIMPLE PRESENT sentence!",words:["He plays","He played","He will play","He has played"],noun:"He plays"},
+ {q:"Pop the PRESENT CONTINUOUS sentence!",words:["She is crying","She cried","She will cry","She had cried"],noun:"She is crying"},
+ {q:"Pop the PRESENT PERFECT sentence!",words:["They have gone","They went","They will go","They were going"],noun:"They have gone"},
+ {q:"Pop the SIMPLE PRESENT sentence!",words:["I wake up early","I woke up early","I will wake up early","I have woken up"],noun:"I wake up early"},
+ {q:"Pop the PRESENT CONTINUOUS sentence!",words:["He is sleeping","He slept","He will sleep","He has slept"],noun:"He is sleeping"}];
+const Q3=[{q:"Which tense: She is singing?",options:["Simple Present","Present Continuous","Present Perfect","Past"],correct:"Present Continuous"},
+ {q:"Which tense: I have eaten?",options:["Simple Present","Present Continuous","Present Perfect","Past Perfect"],correct:"Present Perfect"},
+ {q:"Which tense: Water boils at 100°C?",options:["Simple Present","Present Continuous","Present Perfect","Past"],correct:"Simple Present"},
+ {q:"For habitual actions, we use:",options:["Present Continuous","Present Perfect","Simple Present","Present Perfect Continuous"],correct:"Simple Present"},
+ {q:"The structure of Present Continuous is:",options:["Subject + V1","Subject + has/have + V3","Subject + is/am/are + V-ing","Subject + V2"],correct:"Subject + is/am/are + V-ing"},
+ {q:"She ___ the Eiffel Tower before. (ever)",options:["sees","saw","has seen","is seeing"],correct:"has seen"},
+ {q:"They ___ TV at the moment.",options:["watch","watched","are watching","have watched"],correct:"are watching"},
+ {q:"Which is CORRECT Simple Present?",options:["She go to school.","She goes to school.","She is go to school.","She has go to school."],correct:"She goes to school."},
+ {q:"Present Perfect is used for:",options:["Ongoing actions","Past actions with present relevance","Future plans","Historical facts only"],correct:"Past actions with present relevance"},
+ {q:"Which is WRONG?",options:["He plays cricket.","She is singing.","They have eaten.","We are went."],correct:"We are went."},
+ {q:"I ___ here since 2010. (live)",options:["live","am living","have lived","lived"],correct:"have lived"},
+ {q:"He ___ his lunch now.",options:["eat","ate","is eating","has eaten"],correct:"is eating"},
+ {q:"Which sentence shows a FACT?",options:["She is reading.","They have arrived.","Earth revolves around the Sun.","He has eaten."],correct:"Earth revolves around the Sun."},
+ {q:"The signal word for Present Perfect is:",options:["Yesterday","Now","Just/Already","Always"],correct:"Just/Already"},
+ {q:"She ___ chess since she was 5.",options:["plays","played","has been playing","is playing"],correct:"has been playing"},
+ {q:"Which tense uses have/has + V3?",options:["Simple Present","Present Continuous","Present Perfect","Past Perfect"],correct:"Present Perfect"},
+ {q:"'At the moment' is a clue for:",options:["Simple Present","Present Continuous","Present Perfect","Past"],correct:"Present Continuous"},
+ {q:"Which is CORRECT?",options:["I am knowing her.","I know her.","I have knowing her.","I was knowing her."],correct:"I know her."},
+ {q:"'Every day' is a clue for:",options:["Present Continuous","Present Perfect","Simple Present","Past"],correct:"Simple Present"},
+ {q:"The structure of Present Perfect is:",options:["Subject+V1+s","Subject+is/am/are+Ving","Subject+has/have+V3","Subject+V2"],correct:"Subject+has/have+V3"}];
+const BQ=[{q:"She ___ to school every day.",correct:"goes",options:["goes","went","is going","has gone"]},
+ {q:"Which tense: I have finished my work?",correct:"Present Perfect",options:["Present Perfect","Simple Present","Present Continuous","Past"]},
+ {q:"They ___ TV right now.",correct:"are watching",options:["are watching","watch","watched","have watched"]},
+ {q:"For habits/routines we use:",correct:"Simple Present",options:["Simple Present","Present Continuous","Present Perfect","Past"]},
+ {q:"She ___ here since 2015.",correct:"has lived",options:["has lived","lives","lived","is living"]},
+ {q:"Signal word for Present Continuous:",correct:"At the moment",options:["At the moment","Yesterday","Since","Just"]},
+ {q:"Water ___ at 100 degrees.",correct:"boils",options:["boils","is boiling","has boiled","boiled"]},
+ {q:"Which is WRONG?",correct:"We are went.",options:["We are went.","She is singing.","They have eaten.","He plays cricket."]},
+ {q:"I ___ this movie before.",correct:"have seen",options:["have seen","see","saw","am seeing"]},
+ {q:"Present Perfect uses:",correct:"has/have + past participle",options:["has/have + past participle","is/am/are + Ving","V + s/es","did + V1"]}];
+function goBack(){window.location.href="/grammar";}
+function sh(a){return[...a].sort(()=>Math.random()-.5);}
+let SXP=0,SS=0,CA=0,AS=[null,null,null,null],CQ=0,AX=[0,0,0,0],AN=false;
+let S1,S2,S3,SB;
+function init(){S1=sh(Q1).slice(0,10);S2=sh(Q2).slice(0,10);S3=sh(Q3).slice(0,10);SB=[...BQ];ren();}
+function sw(i){if(i===3&&AS.slice(0,3).some(x=>x===null)){alert("⚠️ Complete all 3 activities first!");return;}CA=i;CQ=0;AN=false;updT();ren();}
+function updT(){document.querySelectorAll(".tab").forEach((t,i)=>{t.className="tab"+(i===CA?" active":AS[i]!==null?" done":"");});}
+function updH(){document.getElementById("XB").textContent="✨ "+SXP+" XP";document.getElementById("SB").textContent="⭐ "+SS+" Stars";updT();}
+function xp(m){const p=document.getElementById("XP");p.textContent=m;p.classList.add("show");setTimeout(()=>p.classList.remove("show"),1200);}
+function ren(){const a=document.getElementById("AA");if(CA===0)r1(a);else if(CA===1)r2(a);else if(CA===2)r3(a);else rb(a);updH();}
+function sRes(a,ai){
+  var s=AX[ai],mx=ai===3?20:10,pc=Math.round(s/mx*100);
+  var st=pc>=90?"⭐⭐⭐":pc>=60?"⭐⭐":"⭐";
+  var ad=AS.every(function(x){return x!==null;});
+  var emoji=pc>=90?"🏆":pc>=60?"🎉":"💪";
+  var html='<div class="res">';
+  html+='<div class="re">'+emoji+'</div>';
+  html+='<div class="rt">'+LBLS[ai]+' Complete! '+st+'</div>';
+  html+='<div class="rs">'+s+'/'+mx+' XP earned</div>';
+  html+='<div class="rx">+'+s+' XP 🌟</div>';
+  if(ad){
+    html+='<div style="background:linear-gradient(135deg,#ffd700,#ff8c00);border-radius:16px;padding:16px;margin:16px 0;text-align:center">';
+    html+='<h2 style="color:#1a1a2e">🎊 '+NN+' Mastered!</h2>';
+    html+='<p style="color:rgba(0,0,0,.7)">Total: '+SXP+' XP!</p></div>';
+  }
+  html+='<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">';
+  if(ai<2&&AS[ai+1]===null) html+='<button class="nxt" onclick="sw('+(ai+1)+')">Next Activity →</button>';
+  if(ai===2&&AS[3]===null) html+='<button class="nxt" onclick="sw(3)" style="background:linear-gradient(135deg,#e84393,#d63031)">👾 Boss Level!</button>';
+  html+='<button class="nxt" onclick="goBack()" style="background:rgba(255,255,255,.2)">← Back to Galaxy</button>';
+  html+='</div></div>';
+  a.innerHTML=html;
+}
+async function savP(ai){try{await fetch("/grammar/save-progress",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({xp:AX[ai],correct:AX[ai],total:10,activity:NID+"_a"+ai,topic:NN,wrong_topics:[]})});}catch(e){}updH();}
+function mR(a,data,ai,t,s){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const q=data[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};g.appendChild(b);});}
+function bR(a,data,ai,t,s,key){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const rd=data[CQ];const words=sh(rd.words);const pc=Math.round(CQ/10*100);const cor=rd[key||"noun"];
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Round ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qi">${rd.q}</div><div class="bar" id="BA"></div><div class="fb" id="FB"></div>`;
+const ar=document.getElementById("BA");const cls=["#74b9ff","#a29bfe","#fd79a8","#fdcb6e","#55efc4","#ff7675","#e17055","#00cec9"];let dn=false;
+words.forEach((w,i)=>{const b=document.createElement("div");b.className="bub";const sz=50+w.length*4;b.style.cssText=`width:${sz}px;height:${sz}px;left:${3+i*18}%;background:${cls[i%cls.length]};animation-duration:${2+Math.random()*2}s;animation-delay:${i*.15}s;`;b.textContent=w;
+b.onclick=()=>{if(dn)return;dn=true;const fb=document.getElementById("FB");if(w===cor){b.style.transform="scale(2)";b.style.opacity="0";AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.style.background="#d63031";fb.textContent=`❌ Answer was "${cor}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{dn=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};ar.appendChild(b);});}
+function rb(a){if(CQ>=10){sRes(a,3);return;}const q=SB[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">👾 Boss Level</div><div class="bbadge">⚡ 2 XP per question</div><div class="as">Mixed challenge — prove you master ${NN}!</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[3]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[3]+=2;SXP+=2;SS+=2;xp("+2 XP 🔥");fb.textContent="✅ Boss move! +2 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[3]=AX[3];savP(3);}rb(document.getElementById("AA"));},1400);};g.appendChild(b);});}
+function r1(a){mR(a,S1,0,'✏️ Fill in the Blank','Choose the correct present tense form.');}
+function r2(a){bR(a,S2,1,'🎯 Tense Bubble Pop!','Pop the sentence in the correct present tense form!','noun');}
+function r3(a){mR(a,S3,2,'❓ Present Tense MCQ','Test your present tense knowledge!');}
+init();
+</script></body></html>

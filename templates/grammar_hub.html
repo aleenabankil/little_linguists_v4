@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Galaxy</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:"Comic Sans MS",Arial,sans-serif;background:linear-gradient(135deg,#0d0d1f,#0f1035,#0a1628);min-height:100vh;padding:20px;overflow-x:hidden}
+        .stars-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+        .star-dot{position:absolute;background:white;border-radius:50%;animation:twinkle var(--dur,3s) infinite var(--delay,0s)}
+        @keyframes twinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+        .shoot{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:shoot var(--sd,6s) infinite var(--sdel,0s) linear;opacity:0}
+        @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(35deg)}4%{opacity:1}25%{opacity:0;box-shadow:-100px 0 8px 3px rgba(255,255,255,.4);transform:translate(220px,220px) rotate(35deg)}100%{opacity:0;transform:translate(220px,220px) rotate(35deg)}}
+        .container{max-width:980px;margin:0 auto;position:relative;z-index:10}
+        .xp-container{background:linear-gradient(135deg,#667eea,#764ba2);padding:22px 28px;border-radius:22px;margin-bottom:28px;box-shadow:0 12px 40px rgba(102,126,234,.45)}
+        .xp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:14px}
+        .user-name{color:white;font-size:22px;font-weight:bold}
+        .user-class{color:rgba(255,255,255,.85);font-size:15px}
+        .grammar-stats{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+        .stat-chip{background:rgba(255,255,255,.18);padding:8px 18px;border-radius:14px;color:white;font-size:15px;font-weight:bold;display:flex;align-items:center;gap:6px}
+        .grammar-xp-bar-wrap{margin-bottom:14px}
+        .grammar-xp-bar-label{color:rgba(255,255,255,.85);font-size:13px;margin-bottom:5px}
+        .grammar-xp-bar-track{background:rgba(255,255,255,.25);height:28px;border-radius:14px;overflow:hidden;position:relative}
+        .grammar-xp-bar-fill{background:linear-gradient(90deg,#00b894,#00cec9,#ffd700);height:100%;border-radius:14px;transition:width .9s ease;min-width:6px}
+        .grammar-xp-bar-text{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.4);pointer-events:none}
+        .nav-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+        .home-button{flex:1;min-width:140px;background:rgba(255,255,255,.18);color:white;border:2px solid rgba(255,255,255,.28);padding:10px 16px;border-radius:13px;font-size:14px;font-weight:bold;cursor:pointer;transition:all .3s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;text-align:center}
+        .home-button:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+        .galaxy-title{font-size:52px;color:white;text-align:center;margin-bottom:8px;animation:glow 2.5s ease-in-out infinite alternate}
+        @keyframes glow{from{text-shadow:0 0 20px rgba(255,215,0,.5)}to{text-shadow:0 0 45px rgba(255,215,0,1),0 0 90px rgba(255,215,0,.55)}}
+        .galaxy-subtitle{color:rgba(255,255,255,.65);font-size:17px;text-align:center;margin-bottom:22px}
+        .weekly-spark{background:linear-gradient(135deg,#ff9a9e,#fad0c4);border-radius:20px;padding:20px 25px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:38px;cursor:pointer;transition:transform .3s}
+        .weekly-spark:hover{transform:translateY(-3px)}
+        .spark-title{font-size:20px;font-weight:bold;color:#2d3436}
+        .spark-desc{font-size:14px;color:#636e72;margin-top:4px}
+        .spark-btn{background:linear-gradient(135deg,#fd79a8,#e84393);color:white;border:none;padding:12px 22px;border-radius:15px;font-size:15px;font-weight:bold;cursor:pointer;white-space:nowrap;font-family:inherit}
+        .quest-map-header{text-align:center;margin-bottom:30px}
+        .quest-map-title{font-size:28px;color:#ffd700;font-weight:bold;text-shadow:0 0 20px rgba(255,215,0,.5);margin-bottom:6px}
+        .quest-map-subtitle{color:rgba(255,255,255,.55);font-size:14px}
+        .grammar-level-display{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,215,0,.2),rgba(255,140,0,.2));border:2px solid rgba(255,215,0,.4);border-radius:20px;padding:8px 22px;color:#ffd700;font-size:15px;font-weight:bold;margin-top:10px}
+        .quest-row{display:flex;justify-content:space-around;align-items:center;position:relative;z-index:2}
+        .quest-row.reverse{flex-direction:row-reverse}
+        .q-node{display:flex;flex-direction:column;align-items:center;position:relative;cursor:pointer;width:100px;user-select:none}
+        .planet-ring{width:82px;height:82px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);transition:all .35s;position:relative;margin-bottom:8px}
+        .q-node.done .planet-ring{border-color:var(--nc,#00b894);box-shadow:0 0 22px var(--ncf,rgba(0,206,201,.45));animation:pfloat var(--pf,3.5s) ease-in-out infinite var(--pfd,0s);background:linear-gradient(135deg,var(--nc,#00b894),var(--nc2,#00cec9))}
+        .q-node.current .planet-ring{border-color:var(--nc,#ffd700);animation:ppulse 1.6s ease-in-out infinite;background:linear-gradient(135deg,var(--nc,#ffd700),var(--nc2,#ff8c00))}
+        .q-node.locked .planet-ring{opacity:.28;filter:grayscale(80%);cursor:not-allowed}
+        @keyframes pfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        @keyframes ppulse{0%{box-shadow:0 0 0 0 var(--ncf,rgba(255,215,0,.5))}50%{box-shadow:0 0 30px 12px var(--ncf,rgba(255,215,0,.22)),0 0 0 8px rgba(255,215,0,.08)}100%{box-shadow:0 0 0 0 var(--ncf,rgba(255,215,0,.5))}}
+        .node-lock,.node-check,.node-rocket{position:absolute}
+        .node-lock{bottom:-4px;right:-4px;width:26px;height:26px;background:rgba(0,0,0,.7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid rgba(255,255,255,.12)}
+        .node-check{bottom:-4px;right:-4px;width:26px;height:26px;background:linear-gradient(135deg,#00b894,#00cec9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid white}
+        .node-rocket{top:-14px;right:-10px;font-size:20px;animation:rbob 1s ease-in-out infinite alternate}
+        @keyframes rbob{from{transform:translateY(0) rotate(-15deg)}to{transform:translateY(-6px) rotate(6deg)}}
+        .q-node-title{font-size:11px;color:rgba(255,255,255,.75);text-align:center;font-weight:bold;line-height:1.3;max-width:88px}
+        .q-node.done .q-node-title{color:rgba(255,255,255,.95)}
+        .q-node.current .q-node-title{color:#ffd700}
+        .q-node.locked .q-node-title{color:rgba(255,255,255,.28)}
+        .q-node-sub{font-size:9px;color:rgba(255,255,255,.35);margin-top:2px;text-align:center;max-width:88px}
+        .q-node.done .q-node-sub,.q-node.current .q-node-sub{color:rgba(255,255,255,.5)}
+        .q-node-xp{font-size:10px;color:rgba(255,215,0,.65);margin-top:3px}
+        .q-node.locked .q-node-xp{color:rgba(255,255,255,.18)}
+        .h-conn{flex:1;height:4px;align-self:center;border-radius:2px;background:rgba(255,255,255,.1);transition:background .5s}
+        .h-conn.done{background:linear-gradient(90deg,#00b894,#00cec9);box-shadow:0 0 8px rgba(0,206,201,.4)}
+        .v-conn-wrap{height:52px;display:flex;align-items:stretch;position:relative;z-index:2}
+        .v-conn-line{width:4px;border-radius:2px;margin:0 40px;background:rgba(255,255,255,.08);transition:background .5s}
+        .v-conn-line.done{background:linear-gradient(180deg,#00b894,#00cec9);box-shadow:0 0 8px rgba(0,206,201,.35)}
+        .node-popup-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:3000;align-items:center;justify-content:center}
+        .node-popup-overlay.show{display:flex}
+        .node-popup{background:linear-gradient(135deg,#1a1a2e,#16213e);border:2px solid rgba(255,255,255,.15);border-radius:28px;padding:40px 36px;max-width:440px;width:90%;text-align:center;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);position:relative}
+        @keyframes popIn{from{transform:scale(.5) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+        .popup-close{position:absolute;top:14px;right:18px;background:none;border:none;color:rgba(255,255,255,.4);font-size:26px;cursor:pointer}
+        .popup-planet{font-size:72px;margin-bottom:12px;animation:pfloat 2s ease-in-out infinite}
+        .popup-title{font-size:26px;font-weight:bold;color:white;margin-bottom:6px}
+        .popup-sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:16px}
+        .popup-desc{font-size:15px;color:rgba(255,255,255,.78);line-height:1.6;margin-bottom:20px}
+        .popup-badge{display:inline-block;padding:8px 24px;border-radius:20px;font-size:14px;font-weight:bold;margin-bottom:8px}
+        .popup-coming{color:rgba(255,255,255,.45);font-size:13px;margin-top:8px}
+        .popup-play-btn{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;border:none;padding:14px 36px;border-radius:18px;font-size:17px;font-weight:bold;cursor:pointer;text-decoration:none;font-family:inherit;transition:transform .2s}
+        .popup-play-btn:hover{transform:scale(1.05)}
+        .spark-option{width:100%;padding:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:white;font-size:16px;font-family:inherit;font-weight:bold;border-radius:15px;cursor:pointer;transition:all .3s;margin-bottom:10px;text-align:left}
+        .spark-option:hover:not(:disabled){background:rgba(255,255,255,.15);transform:translateX(4px)}
+        .spark-option:disabled{cursor:not-allowed}
+        .spark-option.correct{background:linear-gradient(135deg,#00b894,#00cec9)!important;border-color:#00cec9!important}
+        .spark-option.wrong{background:linear-gradient(135deg,#ff7675,#d63031)!important;border-color:#d63031!important}
+        .diff-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:bold;margin-bottom:12px}
+        .diff-easy{background:rgba(0,184,148,.3);color:#00b894}
+        .diff-medium{background:rgba(253,203,110,.3);color:#fdcb6e}
+        .diff-hard{background:rgba(214,48,49,.3);color:#ff7675}
+        @keyframes modalPop{0%{transform:scale(0) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+        @media(max-width:600px){.galaxy-title{font-size:34px}.planet-ring{width:64px;height:64px;font-size:26px}.q-node{width:76px}}
+    </style>
+</head>
+<body>
+<div class="stars-bg" id="starsContainer"></div>
+<div class="container">
+    <div class="xp-container">
+        <div class="xp-header">
+            <div onclick="window.location.href='/profile'" style="cursor:pointer">
+                <div class="user-name">{{ user_data.name }}</div>
+                <div class="user-class">Class {{ user_data.class }}{{ user_data.division }}</div>
+            </div>
+            <div class="grammar-stats">
+                <div class="stat-chip">⭐ {{ grammar_stars }} Stars</div>
+                <div class="stat-chip">✨ {{ grammar_xp }} XP</div>
+            </div>
+        </div>
+        <div class="grammar-xp-bar-wrap">
+            <div class="grammar-xp-bar-label">Grammar Level {{ grammar_level }} Progress</div>
+            <div class="grammar-xp-bar-track">
+                <div class="grammar-xp-bar-fill" style="width:{{ grammar_xp_pct }}%"></div>
+                <div class="grammar-xp-bar-text">{{ grammar_xp_in_level }}/{{ grammar_xp_needed }} XP to Grammar Level {{ grammar_level + 1 }}</div>
+            </div>
+        </div>
+        <div class="nav-row">
+            <a class="home-button" href="/main">🎤 Back to Modules</a>
+            <a class="home-button" href="/grammar/leaderboard" style="background:rgba(255,100,100,.25);border-color:rgba(255,100,100,.5)">📊 Grammar Leaderboard</a>
+            <a class="home-button" href="/grammar/journal" style="background:rgba(100,200,255,.25);border-color:rgba(100,200,255,.5)">📔 My Grammar Journal</a>
+        </div>
+    </div>
+    <div class="galaxy-title">🌌 Grammar Galaxy</div>
+    <div class="galaxy-subtitle">Explore the universe of English Grammar! ✨</div>
+    <div class="weekly-spark" onclick="openSparkModal()" id="sparkBanner">
+        <div>
+            <div class="spark-title">⚡ Weekly Grammar Spark</div>
+            <div class="spark-desc" id="sparkBannerDesc">3 questions per week — easy, medium &amp; hard — earn bonus XP!</div>
+        </div>
+        <button class="spark-btn" id="sparkBannerBtn" onclick="event.stopPropagation();openSparkModal()">Try it! →</button>
+    </div>
+    <div class="quest-map-header">
+        <div class="quest-map-title">🗺️ Grammar Quest Map</div>
+        <div class="quest-map-subtitle">Earn 40 XP from each planet to unlock the next one!</div>
+        <div style="text-align:center;margin-top:10px">
+            <div class="grammar-level-display">🚀 Grammar Level {{ grammar_level }} &nbsp;·&nbsp; {{ grammar_xp }} XP earned</div>
+        </div>
+    </div>
+    <div id="questMap" style="padding-bottom:50px"></div>
+</div>
+
+<div class="node-popup-overlay" id="nodePopup">
+    <div class="node-popup">
+        <button class="popup-close" onclick="closeNodePopup()">✕</button>
+        <div class="popup-planet" id="popupEmoji">🪐</div>
+        <div class="popup-title" id="popupTitle">Topic</div>
+        <div class="popup-sub" id="popupSub">Subtopic</div>
+        <div class="popup-desc" id="popupDesc">Description</div>
+        <div class="popup-badge" id="popupBadge">🔒 Locked</div>
+        <div class="popup-coming" id="popupComing"></div>
+        <div id="popupPlayWrap"></div>
+    </div>
+</div>
+
+<div id="sparkModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:2000;align-items:center;justify-content:center">
+    <div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border:2px solid rgba(255,255,255,.2);border-radius:30px;padding:40px;max-width:500px;width:90%;position:relative;animation:modalPop .5s ease">
+        <button onclick="closeSparkModal()" style="position:absolute;top:15px;right:18px;background:none;border:none;color:rgba(255,255,255,.5);font-size:28px;cursor:pointer">✕</button>
+        <div style="text-align:center;margin-bottom:20px">
+            <div style="font-size:52px;margin-bottom:10px">⚡</div>
+            <h2 style="color:#ffd700;font-size:26px;margin-bottom:6px">Weekly Grammar Spark</h2>
+            <div id="sparkWeekLabel" style="color:rgba(255,255,255,.5);font-size:13px"></div>
+        </div>
+        <div id="sparkContent"><div style="text-align:center;color:rgba(255,255,255,.5);padding:30px">⏳ Loading...</div></div>
+    </div>
+</div>
+
+<script>
+(function(){
+    const sc=document.getElementById("starsContainer");
+    for(let i=0;i<140;i++){const s=document.createElement("div");s.className="star-dot";const sz=Math.random()*2.5+.5;s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${2+Math.random()*5}s;--delay:${Math.random()*5}s;`;sc.appendChild(s);}
+    for(let i=0;i<5;i++){const s=document.createElement("div");s.className="shoot";s.style.cssText=`top:${5+Math.random()*55}%;left:${Math.random()*75}%;--sd:${7+Math.random()*9}s;--sdel:${Math.random()*9}s;`;sc.appendChild(s);}
+})();
+
+const GRAMMAR_XP = {{ grammar_xp }};
+
+const NODES = [
+    {id:1,title:"Nouns",sub:"Naming words",emoji:"📦",color:"#00b894",color2:"#00cec9",unlockXP:0,route:"/grammar/node/nouns",desc:"Nouns are naming words! Every person, place, animal or thing is a noun."},
+    {id:2,title:"Pronouns",sub:"I, You, He, She...",emoji:"🏷️",color:"#74b9ff",color2:"#0984e3",unlockXP:40,route:"/grammar/node/pronouns",desc:"Pronouns replace nouns! Instead of 'Ravi went to school', say 'He went to school'."},
+    {id:3,title:"Verbs",sub:"Action words",emoji:"⚡",color:"#e17055",color2:"#d63031",unlockXP:80,route:"/grammar/node/verbs",desc:"Verbs are doing or being words! Run, jump, eat, is, are — all verbs!"},
+    {id:4,title:"Adjectives",sub:"Describing words",emoji:"🎨",color:"#fd79a8",color2:"#e84393",unlockXP:120,route:"/grammar/node/adjectives",desc:"Adjectives describe nouns! A big dog, a happy girl, a red apple."},
+    {id:5,title:"Articles",sub:"a, an, the",emoji:"📰",color:"#fdcb6e",color2:"#e17055",unlockXP:160,route:"/grammar/node/articles",desc:"'a', 'an' and 'the' are small but mighty words that give nouns identity!"},
+    {id:6,title:"Prepositions",sub:"In, On, At, Under",emoji:"📍",color:"#a29bfe",color2:"#6c5ce7",unlockXP:200,route:"/grammar/node/prepositions",desc:"Prepositions show where, when or how things relate!"},
+    {id:7,title:"Conjunctions",sub:"And, But, Or",emoji:"🔗",color:"#55efc4",color2:"#00b894",unlockXP:240,route:"/grammar/node/conjunctions",desc:"Conjunctions join words and sentences together!"},
+    {id:8,title:"Present Tense",sub:"What happens NOW",emoji:"🌅",color:"#74b9ff",color2:"#0984e3",unlockXP:280,route:"/grammar/node/present-tense",desc:"Present tense describes now or regular happenings."},
+    {id:9,title:"Past Tense",sub:"What happened BEFORE",emoji:"⌛",color:"#b2bec3",color2:"#636e72",unlockXP:320,route:"/grammar/node/past-tense",desc:"Past tense tells what already happened."},
+    {id:10,title:"Future Tense",sub:"What WILL happen",emoji:"🌠",color:"#dfe6e9",color2:"#b2bec3",unlockXP:360,route:"/grammar/node/future-tense",desc:"Future tense describes what will happen!"},
+    {id:11,title:"Subject-Verb Agr.",sub:"Matching words",emoji:"✅",color:"#ffd700",color2:"#ff8c00",unlockXP:400,route:"/grammar/node/subject-verb",desc:"Subject and verb must always agree in number!"},
+    {id:12,title:"Punctuation",sub:". ! ? , and more",emoji:"❗",color:"#ff7675",color2:"#d63031",unlockXP:440,route:"/grammar/node/punctuation",desc:"Punctuation brings writing to life! Stops, questions, exclamations!"},
+];
+
+function getStatus(node){
+    if(GRAMMAR_XP<node.unlockXP)return"locked";
+    const idx=NODES.findIndex(n=>n.id===node.id);
+    const next=NODES[idx+1];
+    if(!next||GRAMMAR_XP<next.unlockXP)return"current";
+    return"done";
+}
+
+function buildQuestMap(){
+    const map=document.getElementById("questMap");map.innerHTML="";
+    let rowIdx=0;
+    for(let i=0;i<NODES.length;i+=3){
+        const chunk=NODES.slice(i,i+3);
+        const reversed=rowIdx%2===1;
+        const row=document.createElement("div");
+        row.className="quest-row"+(reversed?" reverse":"");
+        // NOTE: DO NOT reverse the chunk in JS — CSS flex-direction:row-reverse handles the visual flip.
+        // Double-reversing (JS + CSS) would cancel out and show wrong order.
+        chunk.forEach((node,ni)=>{
+            const status=getStatus(node);
+            row.appendChild(buildNodeEl(node,status));
+            if(ni<chunk.length-1){
+                const nextNode=chunk[ni+1];
+                const bothDone=(status==="done"&&getStatus(nextNode)==="done");
+                const hc=document.createElement("div");
+                hc.className="h-conn"+(bothDone?" done":"");
+                row.appendChild(hc);
+            }
+        });
+        map.appendChild(row);
+        if(i+3<NODES.length){
+            // v-conn aligns to where the NEXT row's snake entry point is:
+            // Normal row (not reversed): entry is at LEFT → flex-start
+            // Reversed row: CSS flips it, so last chunk node appears LEFT → entry at LEFT too
+            // After a normal row: next is reversed → connector on RIGHT (where last node of current row sits)
+            // After a reversed row: next is normal → connector on LEFT (where last node of current row sits visually = RIGHT in DOM but CSS flips = LEFT)
+            // Simplified: connector always goes on the side of the LAST node in current row's VISUAL order
+            // For normal row: last visual = last in chunk → RIGHT → flex-end
+            // For reversed row: last visual = first in chunk (CSS flipped) → LEFT → flex-start
+            const vcAlign=reversed?"flex-start":"flex-end";
+            const vcw=document.createElement("div");
+            vcw.className="v-conn-wrap";
+            vcw.style.justifyContent=vcAlign;
+            // "done" if the last VISUAL node of current row is done
+            const lastVisualNode=reversed?chunk[0]:chunk[chunk.length-1];
+            const vcl=document.createElement("div");
+            vcl.className="v-conn-line"+(getStatus(lastVisualNode)==="done"?" done":"");
+            vcw.appendChild(vcl);
+            map.appendChild(vcw);
+        }
+        rowIdx++;
+    }
+}
+
+function buildNodeEl(node,status){
+    const el=document.createElement("div");
+    el.className=`q-node ${status}`;
+    el.style.setProperty("--nc",node.color);
+    el.style.setProperty("--nc2",node.color2);
+    const h=node.color.replace("#","");
+    el.style.setProperty("--ncf",`rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},0.32)`);
+    el.style.setProperty("--pf",(3.2+Math.random()*2.2).toFixed(1)+"s");
+    el.style.setProperty("--pfd",(Math.random()*2).toFixed(1)+"s");
+    let badge="";
+    if(status==="done")badge='<div class="node-check">✓</div>';
+    if(status==="locked")badge='<div class="node-lock">🔒</div>';
+    if(status==="current")badge='<div class="node-rocket">🚀</div>';
+    const xpLabel=status==="locked"?`<div class="q-node-xp">🔒 Need ${node.unlockXP} XP</div>`:status==="done"?'<div class="q-node-xp">✓ Completed</div>':'<div class="q-node-xp">⚡ Play Now!</div>';
+    el.innerHTML=`<div class="planet-ring">${node.emoji}${badge}</div><div class="q-node-title">${node.title}</div><div class="q-node-sub">${node.sub}</div>${xpLabel}`;
+    el.addEventListener("click",()=>openNodePopup(node,status));
+    return el;
+}
+
+function openNodePopup(node,status){
+    document.getElementById("popupEmoji").textContent=node.emoji;
+    document.getElementById("popupTitle").textContent=node.title;
+    document.getElementById("popupSub").textContent=node.sub;
+    document.getElementById("popupDesc").textContent=node.desc;
+    const badge=document.getElementById("popupBadge");
+    const coming=document.getElementById("popupComing");
+    const playWrap=document.getElementById("popupPlayWrap");
+    playWrap.innerHTML="";
+    if(status==="done"){
+        badge.textContent="✅ Completed!";
+        badge.style.cssText="background:linear-gradient(135deg,#00b894,#00cec9);color:white;display:inline-block;padding:8px 24px;border-radius:20px;font-size:14px;font-weight:bold;margin-bottom:8px;";
+        coming.textContent="Max 50 XP per planet (30 from activities + 20 from boss)";
+        playWrap.innerHTML=`<a href="${node.route}" class="popup-play-btn">🔄 Play Again</a>`;
+    }else if(status==="current"){
+        badge.textContent="🚀 Now Exploring!";
+        badge.style.cssText="background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;display:inline-block;padding:8px 24px;border-radius:20px;font-size:14px;font-weight:bold;margin-bottom:8px;";
+        coming.textContent="3 activities (10 XP each) + Boss Level (20 XP) = 50 XP max!";
+        playWrap.innerHTML=`<a href="${node.route}" class="popup-play-btn">🚀 Start Activities!</a>`;
+    }else{
+        badge.textContent=`🔒 Need ${node.unlockXP} Grammar XP`;
+        badge.style.cssText="background:rgba(255,255,255,.1);color:rgba(255,255,255,.5);display:inline-block;padding:8px 24px;border-radius:20px;font-size:14px;font-weight:bold;margin-bottom:8px;";
+        coming.textContent=`Keep earning Grammar XP! You have ${GRAMMAR_XP}/${node.unlockXP} XP.`;
+    }
+    document.getElementById("nodePopup").classList.add("show");
+}
+function closeNodePopup(){document.getElementById("nodePopup").classList.remove("show");}
+document.getElementById("nodePopup").addEventListener("click",function(e){if(e.target===this)closeNodePopup();});
+
+function getWeekLabel(){const n=new Date();const dy=n.getDay();const m=new Date(n);m.setDate(n.getDate()-(dy===0?6:dy-1));const s=new Date(m);s.setDate(m.getDate()+6);const f=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"short"});return f(m)+" – "+f(s);}
+async function openSparkModal(){const modal=document.getElementById("sparkModal");modal.style.display="flex";document.getElementById("sparkWeekLabel").textContent="Week of "+getWeekLabel();const content=document.getElementById("sparkContent");content.innerHTML='<div style="text-align:center;color:rgba(255,255,255,.5);padding:30px">⏳ Loading...</div>';try{const r=await fetch("/grammar/weekly-spark");const d=await r.json();if(!d.success){content.innerHTML='<p style="color:red;text-align:center">Error loading spark.</p>';return;}if(d.already_done){content.innerHTML=`<div style="text-align:center;padding:20px"><div style="font-size:64px;margin-bottom:15px">✅</div><h3 style="color:white;font-size:22px;margin-bottom:10px">All 3 done this week!</h3><p style="color:rgba(255,255,255,.7);margin-bottom:20px">Come back next Monday. 🔥</p><button onclick="closeSparkModal()" style="padding:12px 30px;border:none;border-radius:15px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit">Close</button></div>`;return;}const qs=d.questions||[];const next=qs.find(q=>!q.answered);if(!next){content.innerHTML='<div style="text-align:center;padding:20px"><div style="font-size:64px">✅</div><h3 style="color:white">All done!</h3></div>';return;}renderSparkQuestion(next,d.answered_count,d.total);}catch(e){content.innerHTML='<p style="color:red;text-align:center">⚠️ Network error.</p>';}}
+function renderSparkQuestion(q,ac,total){const content=document.getElementById("sparkContent");const dc="diff-"+(q.difficulty||"easy");const dl=(q.difficulty||"easy").charAt(0).toUpperCase()+(q.difficulty||"easy").slice(1);const pct=Math.round((ac/total)*100);let html=`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="color:rgba(255,255,255,.6);font-size:13px">Question ${ac+1} of ${total}</span><span class="diff-badge ${dc}">${dl}</span></div><div style="background:rgba(255,255,255,.1);border-radius:8px;height:8px"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#ffd700,#ff8c00);border-radius:8px"></div></div><div style="color:rgba(255,255,255,.4);font-size:12px;margin-top:4px;text-align:right">📍 ${q.topic}</div></div>`;html+=`<div style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:18px;padding:22px;font-size:19px;color:white;text-align:center;margin-bottom:20px;line-height:1.6">${q.question.replace("___","<span style='color:#ffd700;font-weight:bold;font-size:22px'> ___ </span>")}</div>`;q.options.forEach(opt=>{html+=`<button class="spark-option" data-answer="${opt.replace(/"/g,"&quot;")}" data-qindex="${q.index}">${opt}</button>`;});content.innerHTML=html;content.querySelectorAll(".spark-option").forEach(btn=>{btn.addEventListener("click",function(){submitSpark(this.getAttribute("data-answer"),this,parseInt(this.getAttribute("data-qindex")));});});}
+async function submitSpark(answer,btn,qIndex){document.querySelectorAll(".spark-option").forEach(b=>b.disabled=true);try{const r=await fetch("/grammar/weekly-spark",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answer,question_index:qIndex})});const d=await r.json();if(!d.success)return;document.querySelectorAll(".spark-option").forEach(b=>{if(b.textContent.trim()===d.correct_ans)b.classList.add("correct");});if(!d.correct)btn.classList.add("wrong");setTimeout(async()=>{const xm=d.correct?`+${d.xp} ⭐ XP`:"+1 ⭐ XP for trying!";document.getElementById("sparkContent").innerHTML=`<div style="text-align:center;padding:10px 0"><div style="font-size:48px;margin-bottom:10px">${d.correct?"🎉":"💡"}</div><h3 style="color:white;font-size:20px;margin-bottom:8px">${d.correct?"Correct!":"Not quite..."}</h3><p style="color:rgba(255,255,255,.7);margin-bottom:12px;font-size:14px">${d.tip}</p><div style="display:inline-block;background:linear-gradient(135deg,#ffd700,#ff8c00);color:white;padding:8px 20px;border-radius:15px;font-size:18px;font-weight:bold">${xm}</div>${d.all_done?`<br><br><div style="color:#00b894;font-size:16px;font-weight:bold;margin-bottom:10px">🌟 All 3 done! Come back next Monday!</div><button onclick="closeSparkModal()" style="padding:12px 30px;border:none;border-radius:15px;background:linear-gradient(135deg,#00b894,#00cec9);color:white;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit">Close</button>`:`<br><br><button onclick="loadNextSparkQ()" style="padding:12px 30px;border:none;border-radius:15px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit">Next Question →</button>`}</div>`;if(d.all_done){document.getElementById("sparkBannerBtn").textContent="✅ Done this week!";document.getElementById("sparkBannerBtn").style.background="linear-gradient(135deg,#00b894,#00cec9)";}else{document.getElementById("sparkBannerBtn").textContent=`⚡ ${d.answered_count}/3 done`;}},1300);}catch(e){}}
+async function loadNextSparkQ(){const content=document.getElementById("sparkContent");content.innerHTML='<div style="text-align:center;color:rgba(255,255,255,.5);padding:30px">⏳ Loading...</div>';try{const r=await fetch("/grammar/weekly-spark");const d=await r.json();if(!d.success||d.already_done){content.innerHTML='<div style="text-align:center;padding:20px"><div style="font-size:64px">✅</div><h3 style="color:white">All done this week!</h3></div>';return;}const qs=d.questions||[];const next=qs.find(q=>!q.answered);if(!next){content.innerHTML='<div style="text-align:center;padding:20px"><h3 style="color:white">All done!</h3></div>';return;}renderSparkQuestion(next,d.answered_count,d.total);}catch(e){content.innerHTML='<p style="color:red;text-align:center">⚠️ Network error.</p>';}}
+function closeSparkModal(){document.getElementById("sparkModal").style.display="none";}
+async function checkSparkStatus(){try{const r=await fetch("/grammar/weekly-spark");const d=await r.json();if(d.already_done){document.getElementById("sparkBannerBtn").textContent="✅ Done this week!";document.getElementById("sparkBannerBtn").style.background="linear-gradient(135deg,#00b894,#00cec9)";document.getElementById("sparkBannerDesc").textContent="You've completed all 3 this week! Come back Monday. 🔥";}else if(d.answered_count>0){document.getElementById("sparkBannerBtn").textContent=`⚡ ${d.answered_count}/3 done`;document.getElementById("sparkBannerDesc").textContent=`${d.answered_count} of 3 questions answered this week!`;}}catch(e){}}
+window.addEventListener("DOMContentLoaded",()=>{buildQuestMap();checkSparkStatus();});
+</script>
+</body>
+</html>

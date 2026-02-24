@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 Leaderboard - Little Linguists</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 28px 16px;
+        }
+        .container { max-width: 960px; margin: 0 auto; }
+
+        /* ── Page header ── */
+        .page-header { text-align: center; margin-bottom: 28px; }
+        .trophy-icon { font-size: 72px; display: block; margin-bottom: 10px; animation: bounce 2s ease-in-out infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+        .page-title {
+            font-size: 44px; font-weight: 900; color: white;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.25);
+        }
+        .page-subtitle { color: rgba(255,255,255,.75); font-size: 16px; margin-top: 6px; }
+
+        /* ── Nav ── */
+        .nav-bar { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+        .nav-btn {
+            padding: 10px 22px; border: none; border-radius: 20px; cursor: pointer;
+            font-size: 14px; font-weight: 700; font-family: inherit;
+            background: rgba(255,255,255,.22); color: white; text-decoration: none;
+            border: 1.5px solid rgba(255,255,255,.35); transition: all .2s;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .nav-btn:hover { background: rgba(255,255,255,.35); transform: translateY(-2px); }
+
+        /* ── Filter card ── */
+        .filter-card {
+            background: white;
+            border-radius: 22px;
+            padding: 26px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.15);
+        }
+        .filter-card h3 {
+            font-size: 16px; font-weight: 800; color: #667eea; margin-bottom: 18px;
+            text-transform: uppercase; letter-spacing: 0.8px;
+        }
+        .filters-row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+        .filter-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+        .filter-group label { color: #636e72; font-size: 13px; font-weight: 700; }
+        .filter-group select {
+            padding: 11px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            font-weight: 600;
+            color: #2d3436;
+            cursor: pointer;
+            outline: none;
+            transition: all .2s;
+            background: white;
+        }
+        .filter-group select:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,.15); }
+        .filter-btn {
+            padding: 11px 28px;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: white; border: none; border-radius: 12px;
+            font-size: 15px; font-weight: 700; cursor: pointer;
+            font-family: inherit; transition: all .2s; white-space: nowrap;
+        }
+        .filter-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(102,126,234,.4); }
+
+        /* ── Week badge ── */
+        .week-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg,#00b894,#00cec9);
+            color: white; padding: 8px 20px; border-radius: 20px;
+            font-size: 13px; font-weight: 700; margin-bottom: 22px;
+        }
+
+        /* ── Podium ── */
+        .podium-section {
+            display: flex; justify-content: center; align-items: flex-end;
+            gap: 14px; margin-bottom: 28px; padding: 0 8px;
+        }
+        .podium-place { display: flex; flex-direction: column; align-items: center; }
+        .podium-avatar {
+            width: 74px; height: 74px; border-radius: 50%;
+            font-size: 36px; display: flex; align-items: center; justify-content: center;
+            margin-bottom: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+        }
+        .av1 { background: linear-gradient(135deg,#ffd700,#ffa500); animation: glow 2s infinite; }
+        .av2 { background: linear-gradient(135deg,#c0c0c0,#909090); }
+        .av3 { background: linear-gradient(135deg,#cd7f32,#8b4513); }
+        @keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(255,215,0,.4)} 50%{box-shadow:0 0 40px rgba(255,215,0,.85)} }
+        .podium-name { font-size: 13px; font-weight: 700; color: white; max-width: 110px; text-align: center; word-break: break-word; margin-bottom: 4px; text-shadow: 0 2px 6px rgba(0,0,0,.3); }
+        .podium-xp   { font-size: 12px; color: rgba(255,255,255,.75); margin-bottom: 10px; }
+        .podium-block {
+            border-radius: 14px 14px 0 0; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; font-weight: 900; color: white; width: 110px; padding: 12px 0;
+        }
+        .pb1 { background: linear-gradient(180deg,#ffd700,#e6a800); height: 130px; }
+        .pb2 { background: linear-gradient(180deg,#b0b0b0,#888); height: 100px; }
+        .pb3 { background: linear-gradient(180deg,#cd7f32,#a05a1a); height: 76px; }
+
+        /* ── Table ── */
+        .table-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,.15);
+        }
+        .table-card table { width: 100%; border-collapse: collapse; }
+        .table-card thead { background: linear-gradient(135deg,#667eea,#764ba2); }
+        .table-card th { padding: 14px 16px; text-align: left; font-size: 12px; font-weight: 800; color: white; text-transform: uppercase; letter-spacing: .6px; }
+        .table-card td { padding: 14px 16px; font-size: 14px; color: #2d3436; border-top: 1px solid #f5f5f5; }
+        .table-card tr:hover td { background: #faf5ff; }
+        .me-row td { background: #fff8e6 !important; }
+        .me-row td:first-child { border-left: 4px solid #ffd700; }
+
+        .rank-circle { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+        .r1 { background: linear-gradient(135deg,#ffd700,#ffa500); color: #2d1a00; }
+        .r2 { background: linear-gradient(135deg,#c0c0c0,#909090); color: #1a1a1a; }
+        .r3 { background: linear-gradient(135deg,#cd7f32,#a05a1a); color: white; }
+        .ro { background: #f0f0f0; color: #636e72; }
+
+        .lv-badge { background: linear-gradient(135deg,#667eea,#764ba2); color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 800; }
+        .me-tag   { background: linear-gradient(135deg,#ffd700,#ff8c00); color: #2d1a00; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; margin-left: 6px; }
+
+        .xp-bar-wrap { display: flex; align-items: center; gap: 8px; }
+        .xp-bar { width: 80px; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+        .xp-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg,#667eea,#f093fb); }
+        .xp-val { font-size: 13px; font-weight: 700; color: #667eea; }
+
+        .empty-state { text-align: center; padding: 60px 20px; }
+        .empty-state .icon { font-size: 56px; display: block; margin-bottom: 14px; }
+        .empty-state p { color: rgba(255,255,255,.75); font-size: 17px; }
+        .loading { text-align: center; padding: 50px; color: white; font-size: 18px; }
+
+        @media (max-width: 600px) {
+            .page-title { font-size: 30px; }
+            .podium-block { width: 85px; }
+            .table-card th, .table-card td { padding: 10px 10px; font-size: 12px; }
+            .xp-bar { width: 50px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="page-header">
+        <span class="trophy-icon">🏆</span>
+        <div class="page-title">Weekly Leaderboard</div>
+        <div class="page-subtitle">Who's the top English star this week?</div>
+    </div>
+
+    <div class="nav-bar">
+        {% if user_role == 'teacher' %}
+        <a href="/teacher-dashboard" class="nav-btn">🏫 Back to Dashboard</a>
+        {% else %}
+        <a href="/main"    class="nav-btn">🏠 Back to Learning</a>
+        <a href="/profile" class="nav-btn">👤 My Profile</a>
+        {% endif %}
+    </div>
+
+    <div class="filter-card">
+        <h3>🔍 Filter Leaderboard</h3>
+        <div class="filters-row">
+            <div class="filter-group">
+                <label>📚 Class</label>
+                <select id="classSelect">
+                    <option value="">— Choose Class —</option>
+                    {% for cls in classes %}
+                    <option value="{{ cls }}" {% if cls == user_class %}selected{% endif %}>Class {{ cls }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>🏫 Division</label>
+                <select id="divisionSelect">
+                    <option value="">All Divisions</option>
+                    {% for d in ['A','B','C','D','E','F'] %}
+                    <option value="{{ d }}" {% if d == user_division %}selected{% endif %}>Division {{ d }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button class="filter-btn" onclick="loadLeaderboard()">🔍 Load</button>
+        </div>
+    </div>
+
+    <div id="weekInfo" style="display:none; margin-bottom:20px;">
+        <span class="week-badge">📅 Week: <span id="weekRange"></span> &nbsp;|&nbsp; Resets every Monday</span>
+    </div>
+
+    <div id="leaderboardContent">
+        <div class="empty-state">
+            <span class="icon">📚</span>
+            <p>Select a class above to see the leaderboard!</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const currentUserId = '{{ session.user_id if session.user_id else "" }}';
+
+    function getWeekRange() {
+        const now    = new Date();
+        const day    = now.getDay();
+        const monday = new Date(now);
+        monday.setDate(now.getDate() - (day === 0 ? 6 : day - 1));
+        const sunday = new Date(monday);
+        sunday.setDate(monday.getDate() + 6);
+        const fmt = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        return fmt(monday) + ' – ' + fmt(sunday);
+    }
+
+    async function loadLeaderboard() {
+        const cls = document.getElementById('classSelect').value;
+        if (!cls) {
+            document.getElementById('leaderboardContent').innerHTML =
+                `<div class="empty-state"><span class="icon">📚</span><p>Select a class to see the leaderboard!</p></div>`;
+            document.getElementById('weekInfo').style.display = 'none';
+            return;
+        }
+        document.getElementById('leaderboardContent').innerHTML =
+            `<div class="loading">⏳ Loading leaderboard...</div>`;
+        document.getElementById('weekInfo').style.display = 'block';
+        document.getElementById('weekRange').textContent   = getWeekRange();
+        const div = document.getElementById('divisionSelect').value;
+        try {
+            const res  = await fetch('/api/get-leaderboard', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ class: cls, division: div, mode: 'overall' })
+            });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message || 'Error');
+            if (!data.leaderboard || data.leaderboard.length === 0) {
+                document.getElementById('leaderboardContent').innerHTML =
+                    `<div class="empty-state"><span class="icon">🤔</span><p>No students found in Class ${cls}${div ? ' Div '+div : ''} yet!</p></div>`;
+                return;
+            }
+            renderLeaderboard(data.leaderboard);
+        } catch (e) {
+            document.getElementById('leaderboardContent').innerHTML =
+                `<div class="empty-state"><span class="icon">❌</span><p>${e.message}. Please try again.</p></div>`;
+        }
+    }
+
+    function renderLeaderboard(students) {
+        const maxXP = Math.max(1, ...students.map(s => s.weekly_xp || 0));
+        let html = '';
+
+        // Podium (top 3)
+        if (students.length >= 1) {
+            const podiumOrder = [students[1], students[0], students[2]];
+            const avCls  = ['av2','av1','av3'];
+            const pbCls  = ['pb2','pb1','pb3'];
+            const medals = ['🥈','🥇','🥉'];
+            const labels = ['2nd','1st','3rd'];
+            html += '<div class="podium-section">';
+            podiumOrder.forEach((s, i) => {
+                if (!s) return;
+                html += `<div class="podium-place">
+                    <div class="podium-avatar ${avCls[i]}">${medals[i]}</div>
+                    <div class="podium-name">${s.name}</div>
+                    <div class="podium-xp">${s.weekly_xp || 0} XP this week</div>
+                    <div class="podium-block ${pbCls[i]}">${labels[i]}</div>
+                </div>`;
+            });
+            html += '</div>';
+        }
+
+        // Table
+        html += `<div class="table-card"><table>
+            <thead><tr>
+                <th>Rank</th><th>Student</th><th>Div</th>
+                <th>Level</th><th>This Week</th><th>Total XP</th><th>Badges</th>
+            </tr></thead><tbody>`;
+        students.forEach((s, i) => {
+            const rank    = i + 1;
+            const isMe    = String(s.user_id) === String(currentUserId);
+            const rCls    = rank === 1 ? 'r1' : rank === 2 ? 'r2' : rank === 3 ? 'r3' : 'ro';
+            const rLabel  = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+            const weekXP  = s.weekly_xp || 0;
+            const xpPct   = Math.min(100, (weekXP / maxXP) * 100);
+            html += `<tr class="${isMe ? 'me-row' : ''}">
+                <td><span class="rank-circle ${rCls}">${rLabel}</span></td>
+                <td><strong>${s.name}</strong>${isMe ? '<span class="me-tag">You!</span>' : ''}</td>
+                <td style="color:#999;font-size:13px;">${s.division || '—'}</td>
+                <td><span class="lv-badge">Lv ${s.level}</span></td>
+                <td><div class="xp-bar-wrap">
+                    <div class="xp-bar"><div class="xp-bar-fill" style="width:${xpPct}%"></div></div>
+                    <span class="xp-val">${weekXP}</span>
+                </div></td>
+                <td style="color:#aaa;font-size:13px;">${s.xp} XP</td>
+                <td>🏅 ${s.badges}</td>
+            </tr>`;
+        });
+        html += '</tbody></table></div>';
+        document.getElementById('leaderboardContent').innerHTML = html;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const cls = document.getElementById('classSelect').value;
+        const div = document.getElementById('divisionSelect').value;
+        if (cls) {
+            // Auto-load the user's class leaderboard
+            setTimeout(loadLeaderboard, 300);
+        }
+    });
+    setInterval(() => {
+        const cls = document.getElementById('classSelect').value;
+        if (cls) loadLeaderboard();
+    }, 60000);
+</script>
+</body>
+</html>

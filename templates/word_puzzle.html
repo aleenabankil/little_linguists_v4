@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧩 Word Puzzle - Little Linguists</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #c471ed 40%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 24px 16px;
+        }
+        .container {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 36px;
+            max-width: 860px;
+            width: 100%;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+        }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #f5e6ff;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .user-chip {
+            background: linear-gradient(135deg,#f093fb,#f5576c);
+            color: white;
+            padding: 9px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .nav-btn {
+            padding: 9px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.25s;
+            background: linear-gradient(135deg,#a29bfe,#6c5ce7);
+            color: white;
+            font-family: inherit;
+        }
+        .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(108,92,231,.35); }
+
+        /* XP Bar */
+        .xp-bar-wrap { margin-bottom: 16px; }
+        .xp-bar-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+        .xp-bar-track {
+            background: #ede7f6;
+            border-radius: 50px;
+            height: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .xp-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg,#f093fb,#c471ed,#f5576c);
+            border-radius: 50px;
+            min-width: 4px;
+            transition: width 0.6s ease;
+        }
+        .xp-bar-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* Title */
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            background: linear-gradient(135deg,#f093fb,#c471ed,#f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+        .subtitle { text-align: center; color: #999; font-size: 15px; margin-bottom: 22px; }
+
+        /* Difficulty */
+        .diff-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .diff-btn {
+            padding: 10px 28px;
+            border: 2.5px solid #ddd;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            background: white;
+            color: #aaa;
+            transition: all 0.25s;
+            font-family: inherit;
+        }
+        .diff-btn:hover   { transform: translateY(-2px); }
+        .diff-btn.ae { border-color:#00b894; background:linear-gradient(135deg,#00b894,#00cec9); color:white; }
+        .diff-btn.am { border-color:#fdcb6e; background:linear-gradient(135deg,#fdcb6e,#e17055); color:white; }
+        .diff-btn.ah { border-color:#d63031; background:linear-gradient(135deg,#d63031,#e17055); color:white; }
+
+        /* XP info chips */
+        .xp-chips { display:flex; gap:12px; justify-content:center; margin-bottom:24px; flex-wrap:wrap; }
+        .chip {
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .chip-earn { background:#d4edda; color:#00864e; }
+        .chip-hint { background:#fff3cd; color:#c0392b; }
+
+        /* Start */
+        .start-area { text-align:center; padding:36px 20px; }
+        .start-emoji { font-size:96px; display:block; margin-bottom:16px; animation:float 3s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+        .start-title { font-size:30px; font-weight:800; color:#2d3436; margin-bottom:10px; }
+        .start-desc  { color:#636e72; font-size:16px; margin-bottom:28px; line-height:1.7; }
+
+        /* Progress */
+        .progress-strip { display:flex; gap:10px; justify-content:center; margin-bottom:22px; }
+        .pdot { width:22px; height:22px; border-radius:50%; background:#dfe6e9; transition:all .3s; }
+        .pdot.done    { background:#00b894; }
+        .pdot.current { background:#f093fb; transform:scale(1.35); box-shadow:0 0 0 4px rgba(240,147,251,.25); }
+
+        /* Score cards */
+        .score-row { display:flex; gap:16px; justify-content:center; margin-bottom:24px; flex-wrap:wrap; }
+        .score-card { background:linear-gradient(135deg,#ffecd2,#fcb69f); padding:14px 28px; border-radius:18px; text-align:center; min-width:90px; }
+        .score-val   { font-size:28px; font-weight:900; color:#e17055; }
+        .score-lbl   { font-size:11px; color:#b2bec3; font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
+
+        /* Puzzle box */
+        .puzzle-box {
+            background: linear-gradient(135deg,#ffecd2,#fcb69f);
+            border-radius: 24px;
+            padding: 28px 24px;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .clue-lbl    { font-size:11px; font-weight:800; color:#b2bec3; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+        .clue-text   { font-size:21px; color:#2d3436; font-style:italic; line-height:1.5; margin-bottom:12px; }
+        .len-hint    { font-size:14px; color:#636e72; margin-bottom:14px; }
+        .scrambled   {
+            font-size:50px; font-weight:900; letter-spacing:10px; color:#e17055;
+            background:white; padding:18px 28px; border-radius:18px;
+            display:inline-block; margin-bottom:12px;
+            box-shadow:0 6px 20px rgba(0,0,0,.1);
+        }
+        .attempts-lbl { font-size:14px; color:#636e72; margin-top:8px; }
+
+        /* Hint blanks */
+        .hint-blanks { display:flex; gap:7px; justify-content:center; flex-wrap:wrap; margin:14px 0 4px; }
+        .hblank {
+            width:44px; height:52px;
+            border:3px solid #f093fb;
+            border-radius:10px;
+            font-size:22px; font-weight:800;
+            display:flex; align-items:center; justify-content:center;
+            color:#2d3436; background:white; text-transform:uppercase;
+        }
+        .hblank.rev {
+            background:linear-gradient(135deg,#a29bfe,#6c5ce7);
+            color:white; border-color:#6c5ce7;
+        }
+
+        /* Input */
+        .answer-wrap { text-align:center; margin-bottom:16px; }
+        .answer-input {
+            padding: 16px 24px;
+            border: 3px solid #f093fb;
+            border-radius: 14px;
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            outline: none;
+            width: 100%;
+            max-width: 360px;
+            transition: all .3s;
+            font-family: inherit;
+        }
+        .answer-input:focus { border-color:#e17055; box-shadow:0 0 0 4px rgba(240,147,251,.2); }
+
+        /* Feedback */
+        .feedback-box {
+            padding: 18px 22px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 18px;
+            display: none;
+            line-height: 1.5;
+        }
+        .fb-ok  { background:#d4edda; color:#00864e; }
+        .fb-err { background:#ffe3e3; color:#c0392b; }
+
+        /* Buttons */
+        .btn-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+        .abtn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all .3s;
+            box-shadow: 0 4px 14px rgba(0,0,0,.12);
+            font-family: inherit;
+        }
+        .abtn:hover    { transform:translateY(-3px); }
+        .abtn:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+        .btn-check { background:linear-gradient(135deg,#f093fb,#f5576c); color:white; }
+        .btn-next  { background:linear-gradient(135deg,#00b894,#00cec9); color:white; display:none; }
+        .btn-hint  { background:linear-gradient(135deg,#ffecd2,#fcb69f); color:#c0392b; }
+        .btn-start { background:linear-gradient(135deg,#f093fb,#f5576c); color:white; font-size:20px; padding:16px 42px; }
+
+        /* Modal */
+        .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.72); z-index:999; align-items:center; justify-content:center; }
+        .modal.show { display:flex; }
+        .modal-box {
+            background:white; border-radius:28px; padding:44px 36px;
+            text-align:center; max-width:420px; width:92%;
+            box-shadow:0 20px 60px rgba(0,0,0,.4);
+        }
+        .modal-title { font-size:32px; margin-bottom:12px; }
+        .modal-xp    { font-size:58px; font-weight:900; color:#f093fb; margin-bottom:8px; }
+        .modal-msg   { color:#636e72; margin-bottom:28px; font-size:17px; line-height:1.6; }
+        .mbtn {
+            padding:14px 32px; border:none; border-radius:16px;
+            font-size:18px; font-weight:800; cursor:pointer; margin:5px; font-family:inherit;
+        }
+        .mbtn-play { background:linear-gradient(135deg,#f093fb,#f5576c); color:white; }
+        .mbtn-menu { background:linear-gradient(135deg,#a29bfe,#6c5ce7); color:white; }
+
+        /* Floating notification */
+        .xp-float {
+            position:fixed; top:80px; right:24px;
+            background:linear-gradient(135deg,#00b894,#00cec9);
+            color:white; padding:14px 22px; border-radius:16px;
+            font-size:20px; font-weight:800; z-index:9999;
+            opacity:0; transform:translateY(20px);
+            transition:all .4s; box-shadow:0 6px 22px rgba(0,184,148,.4);
+        }
+        .xp-float.show { opacity:1; transform:translateY(0); }
+
+        @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+        .shake { animation:shake .35s ease; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header-bar">
+        <div class="user-chip">🧩 {{ user_data.name }} &nbsp;|&nbsp; Level {{ user_data.level }}</div>
+        <button class="nav-btn" onclick="window.location.href='/main'">⬅ Back to Menu</button>
+    </div>
+
+    <div class="xp-bar-wrap">
+        <div class="xp-bar-meta">
+            <span>⭐ {{ user_data.total_xp }} XP Total</span>
+            <span>Level {{ user_data.level }} → {{ user_data.level + 1 }}</span>
+        </div>
+        <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xpBar"
+                 style="width:{{ [[((xp_in_current_level / xp_needed_for_next) * 100), 2]|max, 100]|min }}%">
+            </div>
+            <div class="xp-bar-text">{{ xp_in_current_level }} / {{ xp_needed_for_next }} XP</div>
+        </div>
+    </div>
+
+    <h1>🧩 Word Puzzle</h1>
+    <p class="subtitle">Unscramble the letters — use the clue to find the hidden word!</p>
+
+    <div class="diff-row">
+        <button class="diff-btn ae" id="d-easy"   onclick="setDiff('easy')">  ⭐ Easy   </button>
+        <button class="diff-btn"   id="d-medium" onclick="setDiff('medium')">⭐⭐ Medium</button>
+        <button class="diff-btn"   id="d-hard"   onclick="setDiff('hard')">  ⭐⭐⭐ Hard </button>
+    </div>
+
+    <div class="xp-chips">
+        <div class="chip chip-earn" id="chipEarn">✅ +3 XP per correct answer</div>
+        <div class="chip chip-hint" id="chipHint">💡 Hint deducts −1 XP</div>
+    </div>
+
+    <div id="startArea" class="start-area">
+        <span class="start-emoji">🧩</span>
+        <div class="start-title">Ready to puzzle?</div>
+        <div class="start-desc">
+            You'll get <strong>5 scrambled words</strong> to unscramble.<br>
+            Use the clue and avoid hints to earn maximum XP.<br>
+            <strong>After 5 wrong attempts, the answer is revealed.</strong>
+        </div>
+        <button class="abtn btn-start" onclick="startGame()">🚀 Start Puzzle!</button>
+    </div>
+
+    <div id="gameArea" style="display:none;">
+        <div class="progress-strip" id="progressStrip"></div>
+
+        <div class="score-row">
+            <div class="score-card">
+                <div class="score-val" id="puzzleNum">1/5</div>
+                <div class="score-lbl">Puzzle</div>
+            </div>
+            <div class="score-card">
+                <div class="score-val" id="totalXP">0</div>
+                <div class="score-lbl">XP Earned</div>
+            </div>
+            <div class="score-card">
+                <div class="score-val" id="correctCount">0</div>
+                <div class="score-lbl">Correct ✅</div>
+            </div>
+        </div>
+
+        <div class="puzzle-box">
+            <div class="clue-lbl">💡 Clue</div>
+            <div class="clue-text"  id="clueText">Loading...</div>
+            <div class="len-hint"   id="lenHint"></div>
+            <div class="scrambled"  id="scrambledWord">...</div>
+            <div class="hint-blanks" id="hintBlanks" style="display:none;"></div>
+            <div class="attempts-lbl" id="attemptsLbl">Attempts: 0 / 5</div>
+        </div>
+
+        <div class="answer-wrap">
+            <input type="text" class="answer-input" id="answerInput"
+                   placeholder="Type your answer…"
+                   onkeydown="if(event.key==='Enter') checkAnswer()"
+                   oninput="this.value=this.value.toUpperCase()">
+        </div>
+
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <div class="btn-row">
+            <button class="abtn btn-hint"  id="hintBtn"  onclick="useHint()">💡 Hint (−<span id="hintCost">1</span> XP)</button>
+            <button class="abtn btn-check" id="checkBtn" onclick="checkAnswer()">✓ Check</button>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="completionModal">
+    <div class="modal-box">
+        <div class="modal-title" id="modalTitle">🎉 Stage Complete!</div>
+        <div class="modal-xp"   id="modalXP">+0 XP</div>
+        <div class="modal-msg"  id="modalMsg"></div>
+        <button class="mbtn mbtn-play" onclick="restartGame()">🔄 Play Again</button>
+        <button class="mbtn mbtn-menu" onclick="window.location.href='/main'">⬅ Back to Menu</button>
+    </div>
+</div>
+
+<div class="xp-float" id="xpFloat"></div>
+
+<script>
+    const TOTAL     = 5;
+    const BASE_XP   = { easy: 3, medium: 6, hard: 10 };
+    const HINT_COST = { easy: 1, medium: 2, hard: 3  };
+
+    let diff           = 'easy';
+    let puzzleIndex    = 0;
+    let currentAnswer  = '';
+    let attempts       = 0;
+    let hintUsed       = false;
+    let answered       = false;
+    let accumulatedXP  = 0;
+    let hintDeductions = 0;
+    let correctCount   = 0;
+    let missedWords    = [];  // Track words missed after 5 attempts
+
+    // Update XP bar from server data
+    function refreshXPBar() {
+        fetch('/get_user_stats')
+            .then(r => r.json())
+            .then(data => {
+                if (!data.success) return;
+                const xpBar  = document.getElementById('xpBar');
+                const xpText = document.querySelector('.xp-bar-text');
+                const xpMeta = document.querySelectorAll('.xp-bar-meta span');
+                const pct = Math.min(100, Math.max(2, (data.xp_in_current_level / data.xp_needed_for_next) * 100));
+                if (xpBar)  xpBar.style.width = pct + '%';
+                if (xpText) xpText.textContent = `${data.xp_in_current_level} / ${data.xp_needed_for_next} XP`;
+                if (xpMeta[0]) xpMeta[0].textContent = `⭐ ${data.total_xp} XP Total`;
+                if (xpMeta[1]) xpMeta[1].textContent = `Level ${data.level} → ${data.level + 1}`;
+                // Update user chip level
+                const chip = document.querySelector('.user-chip');
+                if (chip) chip.innerHTML = chip.innerHTML.replace(/Level \d+/, `Level ${data.level}`);
+            })
+            .catch(() => {});
+    }
+
+    function setDiff(d) {
+        if (puzzleIndex > 0) return;
+        diff = d;
+        document.getElementById('d-easy').className   = 'diff-btn' + (d==='easy'   ? ' ae' : '');
+        document.getElementById('d-medium').className = 'diff-btn' + (d==='medium' ? ' am' : '');
+        document.getElementById('d-hard').className   = 'diff-btn' + (d==='hard'   ? ' ah' : '');
+        document.getElementById('chipEarn').textContent = `✅ +${BASE_XP[d]} XP per correct answer`;
+        document.getElementById('chipHint').textContent = `💡 Hint deducts −${HINT_COST[d]} XP`;
+        document.getElementById('hintCost').textContent = HINT_COST[d];
+    }
+
+    function startGame() {
+        document.getElementById('startArea').style.display = 'none';
+        document.getElementById('gameArea').style.display  = 'block';
+        ['d-easy','d-medium','d-hard'].forEach(id => { document.getElementById(id).disabled = true; });
+        puzzleIndex   = 0;
+        accumulatedXP = 0;
+        correctCount  = 0;
+        missedWords   = [];
+        buildStrip();
+        loadPuzzle();
+    }
+
+    function buildStrip() {
+        const s = document.getElementById('progressStrip');
+        s.innerHTML = '';
+        for (let i = 0; i < TOTAL; i++) {
+            const d = document.createElement('div');
+            d.className = 'pdot' + (i === 0 ? ' current' : '');
+            d.id = `dot-${i}`;
+            s.appendChild(d);
+        }
+    }
+
+    function updateStrip() {
+        for (let i = 0; i < TOTAL; i++) {
+            const d = document.getElementById(`dot-${i}`);
+            if (!d) continue;
+            d.className = 'pdot' + (i < puzzleIndex ? ' done' : i === puzzleIndex ? ' current' : '');
+        }
+    }
+
+    async function loadPuzzle() {
+        attempts = 0; hintUsed = false; answered = false; hintDeductions = 0; currentAnswer = '';
+        const inp = document.getElementById('answerInput');
+        inp.value = '';
+        inp.disabled = false;
+        document.getElementById('feedbackBox').style.display  = 'none';
+        document.getElementById('checkBtn').style.display     = 'inline-block';
+        document.getElementById('hintBtn').disabled           = false;
+        document.getElementById('hintBtn').textContent        = `💡 Hint (−${HINT_COST[diff]} XP)`;
+        document.getElementById('hintBtn').innerHTML          = `💡 Hint (−<span id="hintCost">${HINT_COST[diff]}</span> XP)`;
+        document.getElementById('checkBtn').disabled          = false;
+        document.getElementById('attemptsLbl').textContent    = 'Attempts: 0 / 5';
+        document.getElementById('puzzleNum').textContent      = `${puzzleIndex + 1}/${TOTAL}`;
+        document.getElementById('scrambledWord').textContent  = '...';
+        document.getElementById('clueText').textContent       = 'Loading...';
+        document.getElementById('hintBlanks').style.display   = 'none';
+        updateStrip();
+
+        const res  = await fetch('/api/word-puzzle/generate', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ difficulty: diff })
+        });
+        const data = await res.json();
+        if (!data.success) { alert('Error loading puzzle. Please try again.'); return; }
+
+        currentAnswer = data.answer;
+        document.getElementById('scrambledWord').textContent = data.scrambled.toUpperCase();
+        document.getElementById('clueText').textContent      = data.clue;
+        document.getElementById('lenHint').textContent       = `Word length: ${data.length} letters`;
+        inp.focus();
+    }
+
+    function useHint() {
+        if (hintUsed || answered || !currentAnswer) return;
+        hintUsed = true;
+        hintDeductions += HINT_COST[diff];
+        document.getElementById('hintBtn').disabled     = true;
+        document.getElementById('hintBtn').textContent  = '✅ Hint Used';
+
+        // Show blank boxes with first letter filled
+        const blanks = document.getElementById('hintBlanks');
+        blanks.innerHTML = '';
+        for (let i = 0; i < currentAnswer.length; i++) {
+            const b = document.createElement('div');
+            b.className   = 'hblank' + (i === 0 ? ' rev' : '');
+            b.textContent = i === 0 ? currentAnswer[0].toUpperCase() : '';
+            blanks.appendChild(b);
+        }
+        blanks.style.display = 'flex';
+
+        // Pre-fill first letter in the input
+        const inp = document.getElementById('answerInput');
+        inp.value = currentAnswer[0].toUpperCase();
+        inp.focus();
+
+        showFloat(`💡 −${HINT_COST[diff]} XP hint used`);
+    }
+
+    async function checkAnswer() {
+        if (answered) return;
+        const inp    = document.getElementById('answerInput');
+        const answer = inp.value.trim().toLowerCase();
+        if (!answer) { alert('Please type your answer!'); return; }
+
+        attempts++;
+        document.getElementById('attemptsLbl').textContent = `Attempts: ${attempts} / 5`;
+
+        const fb = document.getElementById('feedbackBox');
+
+        if (answer === currentAnswer.toLowerCase()) {
+            answered = true;
+            correctCount++;
+            document.getElementById('correctCount').textContent = correctCount;
+
+            const xpEarned = Math.max(0, BASE_XP[diff] - hintDeductions);
+            accumulatedXP += xpEarned;
+            document.getElementById('totalXP').textContent = accumulatedXP;
+
+            fb.className = 'feedback-box fb-ok';
+            fb.innerHTML = `✅ Correct! &nbsp;<strong>${currentAnswer.toUpperCase()}</strong>&nbsp; +${xpEarned} XP 🎉`;
+            fb.style.display = 'block';
+            showFloat(`+${xpEarned} XP 🎉`);
+
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('hintBtn').disabled       = true;
+
+            // Fill all blank boxes green
+            const children = document.getElementById('hintBlanks').children;
+            for (let i = 0; i < children.length; i++) {
+                children[i].textContent = currentAnswer[i].toUpperCase();
+                children[i].className   = 'hblank rev';
+            }
+
+            if (puzzleIndex === TOTAL - 1) {
+                setTimeout(showCompletion, 900);
+            } else {
+                let cd = 7;
+                const fb = document.getElementById('feedbackBox');
+                const baseHTML = fb.innerHTML;
+                fb.innerHTML = baseHTML + '<br><small style="color:#00b894;font-size:13px;">Next word in 7s...</small>';
+                const tmr = setInterval(() => {
+                    cd--;
+                    const s = fb.querySelector('small');
+                    if (s) s.textContent = 'Next word in ' + cd + 's...';
+                    if (cd <= 0) { clearInterval(tmr); nextPuzzle(); }
+                }, 1000);
+            }
+
+        } else if (attempts >= 5) {
+            answered = true;
+            missedWords.push({ word: currentAnswer, clue: document.getElementById('clueText').textContent, difficulty: diff });
+            fb.className = 'feedback-box fb-err';
+            fb.innerHTML = `❌ Out of attempts! The answer was <strong>${currentAnswer.toUpperCase()}</strong>.<br>
+                <span style="font-size:15px;color:#636e72;font-weight:400;">Clue: "${document.getElementById('clueText').textContent}"</span>`;
+            fb.style.display = 'block';
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('hintBtn').disabled       = true;
+            inp.disabled = true;
+            if (puzzleIndex === TOTAL - 1) {
+                setTimeout(showCompletion, 900);
+            } else {
+                let cd2 = 7;
+                const fb2 = document.getElementById('feedbackBox');
+                const baseHTML2 = fb2.innerHTML;
+                fb2.innerHTML = baseHTML2 + '<br><small style="color:#e17055;font-size:13px;">Next word in 7s...</small>';
+                const tmr2 = setInterval(() => {
+                    cd2--;
+                    const s2 = fb2.querySelector('small');
+                    if (s2) s2.textContent = 'Next word in ' + cd2 + 's...';
+                    if (cd2 <= 0) { clearInterval(tmr2); nextPuzzle(); }
+                }, 1000);
+            }
+        } else {
+            const left = 5 - attempts;
+            fb.className = 'feedback-box fb-err';
+            fb.textContent = `❌ Not quite! ${left} attempt${left !== 1 ? 's' : ''} left. Remember: unscramble all the letters!`;
+            fb.style.display = 'block';
+            inp.classList.add('shake');
+            setTimeout(() => inp.classList.remove('shake'), 400);
+        }
+    }
+
+    function nextPuzzle() {
+        const dot = document.getElementById(`dot-${puzzleIndex}`);
+        if (dot) dot.className = 'pdot done';
+        puzzleIndex++;
+        if (puzzleIndex >= TOTAL) { showCompletion(); return; }
+        updateStrip();
+        loadPuzzle();
+    }
+
+    async function showCompletion() {
+        try {
+            await fetch('/api/word-puzzle/check', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({
+                    answer: 'stage_complete', correct: 'stage_complete',
+                    scrambled: 'complete', attempts: 1, difficulty: diff,
+                    stage_complete: true, accumulated_xp: accumulatedXP,
+                    missed_words: missedWords
+                })
+            });
+        } catch(e) {}
+
+        // Refresh XP bar to show newly gained XP
+        refreshXPBar();
+
+        const perfect = correctCount === TOTAL;
+        document.getElementById('modalTitle').textContent = perfect ? '🏆 Perfect Round!' : '🎉 Stage Complete!';
+        document.getElementById('modalXP').textContent    = `+${accumulatedXP} XP`;
+        document.getElementById('modalMsg').textContent   =
+            `You solved ${correctCount}/${TOTAL} puzzles correctly! Keep going to unlock more!`;
+        document.getElementById('completionModal').classList.add('show');
+    }
+
+    function restartGame() {
+        document.getElementById('completionModal').classList.remove('show');
+        document.getElementById('gameArea').style.display  = 'none';
+        document.getElementById('startArea').style.display = 'block';
+        puzzleIndex = 0;
+        ['d-easy','d-medium','d-hard'].forEach(id => { document.getElementById(id).disabled = false; });
+    }
+
+    function showFloat(msg) {
+        const el = document.getElementById('xpFloat');
+        el.textContent = msg;
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 2400);
+    }
+</script>
+</body>
+</html>

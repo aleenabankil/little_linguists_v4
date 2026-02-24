@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Prepositions Planet - Grammar Galaxy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Comic Sans MS",Arial,sans-serif;background:linear-gradient(135deg,#0d1b2a,#15102a,#0a0518);min-height:100vh;padding:20px;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto}
+.nh{background:linear-gradient(135deg,#a29bfe,#6c5ce7);border-radius:22px;padding:22px 28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 8px 32px rgba(162,155,254,.4)}
+.ntw{display:flex;align-items:center;gap:14px}
+.ni{font-size:48px}.nn{font-size:26px;font-weight:bold;color:white}
+.nd{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sr{display:flex;gap:10px}
+.sb{background:rgba(255,255,255,.2);padding:6px 14px;border-radius:12px;color:white;font-size:14px;font-weight:bold}
+.bb{background:rgba(255,255,255,.2);color:white;border:none;padding:8px 18px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.bb:hover{background:rgba(255,255,255,.35)}
+.tabs{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.tab{flex:1;min-width:160px;padding:14px 12px;border-radius:16px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:14px;font-weight:bold;cursor:pointer;transition:all .3s;text-align:center;font-family:inherit}
+.tab:hover{background:rgba(255,255,255,.15);color:white}
+.tab.active{background:linear-gradient(135deg,#a29bfe,#6c5ce7);color:white;border-color:#a29bfe;box-shadow:0 4px 16px rgba(162,155,254,.4)}
+.tab.done{border-color:#ffd700;color:#ffd700}
+.tab.done::after{content:" ✓"}
+.aa{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;min-height:400px}
+.at{font-size:22px;font-weight:bold;color:#ffd700;margin-bottom:6px}
+.as{color:rgba(255,255,255,.55);font-size:13px;margin-bottom:20px}
+.pw{margin-bottom:20px}.pt{background:rgba(255,255,255,.12);height:10px;border-radius:5px;overflow:hidden}
+.pf{background:linear-gradient(90deg,#a29bfe,#ffd700);height:100%;border-radius:5px;transition:width .5s}
+.pl{color:rgba(255,255,255,.5);font-size:12px;margin-top:4px}
+.qb{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;font-size:18px;color:white;text-align:center;margin-bottom:20px;line-height:1.7}
+.blank{color:#ffd700;font-weight:bold;font-size:22px}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.opt{padding:14px 16px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:white;font-size:15px;font-family:inherit;font-weight:bold;border-radius:14px;cursor:pointer;transition:all .3s;text-align:left}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.opt:disabled{cursor:not-allowed}
+.opt.ok{background:linear-gradient(135deg,#00b894,#00cec9)!important;border-color:#00cec9!important}
+.opt.no{background:linear-gradient(135deg,#ff7675,#d63031)!important;border-color:#d63031!important}
+.fb{padding:12px 18px;border-radius:12px;font-size:15px;font-weight:bold;margin-top:12px;text-align:center;display:none}
+.fb.show{display:block}.fb.ok{background:rgba(0,184,148,.25);color:#00b894;border:1px solid #00b894}
+.fb.no{background:rgba(255,118,117,.25);color:#ff7675;border:1px solid #ff7675}
+.xpp{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;font-size:32px;font-weight:bold;padding:20px 40px;border-radius:20px;z-index:9999;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.xpp.show{transform:translate(-50%,-50%) scale(1)}
+.res{text-align:center;padding:30px 0}
+.re{font-size:72px;margin-bottom:16px}.rt{font-size:26px;font-weight:bold;color:#ffd700;margin-bottom:10px}
+.rs{font-size:17px;color:rgba(255,255,255,.8);margin-bottom:16px}
+.rx{display:inline-block;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;padding:10px 28px;border-radius:16px;font-size:22px;font-weight:bold;margin-bottom:20px}
+.nxt{background:linear-gradient(135deg,#a29bfe,#6c5ce7);color:white;border:none;padding:12px 28px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;margin:6px;transition:transform .2s}
+.nxt:hover{transform:scale(1.04)}
+.bbadge{display:inline-block;background:linear-gradient(135deg,#e84393,#d63031);color:white;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:12px}
+.bar{position:relative;background:rgba(0,0,0,.3);border-radius:16px;height:320px;margin-bottom:16px;border:2px solid rgba(255,255,255,.1)}
+.bub{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:white;text-align:center;padding:4px;cursor:pointer;user-select:none;animation:rise linear forwards}
+@keyframes rise{from{bottom:-60px}to{bottom:110%}}
+.bub:hover{transform:scale(1.1)}
+.qi{background:rgba(255,255,255,.1);border-radius:12px;padding:14px;font-size:16px;color:white;text-align:center;margin-bottom:14px;font-weight:bold}
+.dz{min-height:54px;border:2px dashed rgba(255,255,255,.3);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wt{padding:9px 14px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px;transition:all .2s}
+.wt:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+.wt.used{opacity:.3;pointer-events:none}
+.tc{padding:9px 14px;background:linear-gradient(135deg,#a29bfe,#6c5ce7);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px}
+</style></head><body>
+<div class="container">
+<div class="nh">
+  <div class="ntw"><div class="ni">📍</div><div><div class="nn">Prepositions Planet</div><div class="nd">In, on, at, under — words showing where/when/how!</div></div></div>
+  <div class="hr"><div class="sr"><div class="sb" id="XB">✨ 0 XP</div><div class="sb" id="SB">⭐ 0 Stars</div></div><a class="bb" href="/grammar">← Back to Galaxy</a></div>
+</div>
+<div class="tabs">
+  <div class="tab active" id="T0" onclick="sw(0)">✏️ Activity 1<br><small>Fill in Blank</small></div>
+  <div class="tab" id="T1" onclick="sw(1)">🎯 Activity 2<br><small>Prep Pop!</small></div>
+  <div class="tab" id="T2" onclick="sw(2)">❓ Activity 3<br><small>Prep MCQ</small></div>
+  <div class="tab" id="T3" onclick="sw(3)">👾 Boss Level<br><small>Mix Challenge</small></div>
+</div>
+<div class="aa" id="AA"></div>
+</div>
+<div class="xpp" id="XP"></div>
+<script>
+const NID="prepositions",NN="Prepositions";
+const LBLS=["✏️ Fill in Blank","🎯 Prep Pop!","❓ Prep MCQ","👾 Boss Level"];
+const Q1=[{q:"The book is ___ the table.",correct:"on",options:["on","in","at","under"]},
+ {q:"She arrived ___ the morning.",correct:"in",options:["in","on","at","during"]},
+ {q:"We meet ___ 8 o'clock.",correct:"at",options:["at","in","on","by"]},
+ {q:"The cat sat ___ the chair.",correct:"under",options:["under","on","above","in"]},
+ {q:"He walked ___ the bridge.",correct:"across",options:["across","through","into","over"]},
+ {q:"She was born ___ Monday.",correct:"on",options:["on","in","at","during"]},
+ {q:"The school is ___ my house.",correct:"near",options:["near","in","on","at"]},
+ {q:"We went ___ the park.",correct:"to",options:["to","at","in","on"]},
+ {q:"The bird flew ___ the clouds.",correct:"above",options:["above","under","in","on"]},
+ {q:"He hid ___ the bed.",correct:"under",options:["under","on","above","at"]},
+ {q:"She studies ___ the evening.",correct:"in",options:["in","on","at","by"]},
+ {q:"The keys are ___ the drawer.",correct:"in",options:["in","on","at","beside"]},
+ {q:"We will meet ___ Friday.",correct:"on",options:["on","in","at","during"]},
+ {q:"The dog jumped ___ the fence.",correct:"over",options:["over","under","through","on"]},
+ {q:"She is standing ___ the door.",correct:"at",options:["at","in","on","beside"]},
+ {q:"He lives ___ London.",correct:"in",options:["in","on","at","to"]},
+ {q:"The train goes ___ the tunnel.",correct:"through",options:["through","over","under","in"]},
+ {q:"She sat ___ me.",correct:"beside",options:["beside","above","through","on"]},
+ {q:"We arrived ___ midnight.",correct:"at",options:["at","in","on","by"]},
+ {q:"The picture hangs ___ the wall.",correct:"on",options:["on","in","at","above"]}];
+const Q2=[{q:"Pop the PREPOSITION!",words:["In","Happy","Run","Quickly","She"],noun:"In"},
+ {q:"Pop the PREPOSITION!",words:["On","Beautiful","School","Always","Jump"],noun:"On"},
+ {q:"Pop the PREPOSITION!",words:["At","Teacher","Clever","Never","Walk"],noun:"At"},
+ {q:"Pop the PREPOSITION!",words:["Under","River","Blue","Quietly","Flow"],noun:"Under"},
+ {q:"Pop the PREPOSITION!",words:["Across","Mountain","Climb","Brave","Run"],noun:"Across"},
+ {q:"Pop the PREPOSITION!",words:["Above","Flower","Pretty","Bloom","She"],noun:"Above"},
+ {q:"Pop the PREPOSITION!",words:["Through","Lion","Roar","Fierce","They"],noun:"Through"},
+ {q:"Pop the PREPOSITION!",words:["Beside","Cloud","Float","White","We"],noun:"Beside"},
+ {q:"Pop the PREPOSITION!",words:["Near","Train","Travel","Rapid","He"],noun:"Near"},
+ {q:"Pop the PREPOSITION!",words:["Between","Book","Read","Careful","I"],noun:"Between"},
+ {q:"Pop the PREPOSITION!",words:["Behind","Table","Wood","Neat","She"],noun:"Behind"},
+ {q:"Pop the PREPOSITION!",words:["Over","Computer","Fast","Silent","They"],noun:"Over"},
+ {q:"Pop the PREPOSITION!",words:["Among","Garden","Green","Daily","We"],noun:"Among"},
+ {q:"Pop the PREPOSITION!",words:["Into","Market","Busy","Loud","He"],noun:"Into"},
+ {q:"Pop the PREPOSITION!",words:["Towards","Baby","Tiny","Soft","She"],noun:"Towards"},
+ {q:"Pop the PREPOSITION!",words:["During","Forest","Dense","Quiet","It"],noun:"During"},
+ {q:"Pop the PREPOSITION!",words:["Along","Pencil","Sharp","Neat","We"],noun:"Along"},
+ {q:"Pop the PREPOSITION!",words:["Beneath","Star","Bright","Shine","He"],noun:"Beneath"},
+ {q:"Pop the PREPOSITION!",words:["Within","City","Busy","Grow","They"],noun:"Within"},
+ {q:"Pop the PREPOSITION!",words:["Against","Wall","Stone","Hard","We"],noun:"Against"}];
+const Q3=[{q:"Which is a preposition of PLACE?",options:["During","Before","Under","Until"],correct:"Under"},
+ {q:"Which is a preposition of TIME?",options:["Near","Between","At","Through"],correct:"At"},
+ {q:"She was born ___ 1990.",options:["on","in","at","during"],correct:"in"},
+ {q:"We use 'at' for:",options:["General times (morning)","Specific times (8am)","Days","Months"],correct:"Specific times (8am)"},
+ {q:"We use 'on' for:",options:["Months","Years","Days of the week","General places"],correct:"Days of the week"},
+ {q:"He traveled ___ train.",options:["on","in","at","by"],correct:"by"},
+ {q:"Which sentence is CORRECT?",options:["She is at home.","She is on home.","She is in home.","She is to home."],correct:"She is at home."},
+ {q:"The bird sat ___ the branch.",options:["on","in","at","under"],correct:"on"},
+ {q:"Which is a preposition of DIRECTION?",options:["In","On","At","Towards"],correct:"Towards"},
+ {q:"We use 'in' for:",options:["Specific times","Days","Months/years/countries","Streets"],correct:"Months/years/countries"},
+ {q:"She lives ___ 14 Baker Street.",options:["at","in","on","by"],correct:"at"},
+ {q:"He ran ___ the building.",options:["into","in","at","on"],correct:"into"},
+ {q:"They sat ___ the two trees.",options:["among","between","in","on"],correct:"between"},
+ {q:"We swam ___ the river.",options:["across","through","in","on"],correct:"across"},
+ {q:"'Among' is used for ___ items.",options:["two","more than two","one","any number"],correct:"more than two"},
+ {q:"She hid the gift ___ the pillow.",correct:"under",options:["under","on","at","above"]},
+ {q:"He stood ___ the two of them.",options:["between","among","in","on"],correct:"between"},
+ {q:"The path goes ___ the forest.",options:["through","across","in","on"],correct:"through"},
+ {q:"She arrived ___ Christmas.",options:["on","in","at","during"],correct:"on"},
+ {q:"Which is WRONG?",options:["She is at school.","He is on the bus.","I am in the park.","We went at the market."],correct:"We went at the market."}];
+const BQ=[{q:"The book is ___ the shelf.",correct:"on",options:["on","in","at","under"]},
+ {q:"She was born ___ April.",correct:"in",options:["in","on","at","during"]},
+ {q:"We meet ___ 6pm.",correct:"at",options:["at","in","on","by"]},
+ {q:"Which is a preposition of direction?",correct:"Towards",options:["Towards","In","At","During"]},
+ {q:"Between is used for ___ items.",correct:"two",options:["two","three","many","one"]},
+ {q:"He traveled ___ train.",correct:"by",options:["by","on","in","at"]},
+ {q:"She ran ___ the building quickly.",correct:"into",options:["into","in","on","at"]},
+ {q:"They swam ___ the river.",correct:"across",options:["across","through","over","in"]},
+ {q:"He stood ___ the tree and the wall.",correct:"between",options:["between","among","in","on"]},
+ {q:"Which sentence is CORRECT?",correct:"She lives at 14 Baker Street.",options:["She lives at 14 Baker Street.","She lives in 14 Baker Street.","She lives on 14 Baker Street.","She lives by 14 Baker Street."]}];
+function goBack(){window.location.href="/grammar";}
+function sh(a){return[...a].sort(()=>Math.random()-.5);}
+let SXP=0,SS=0,CA=0,AS=[null,null,null,null],CQ=0,AX=[0,0,0,0],AN=false;
+let S1,S2,S3,SB;
+function init(){S1=sh(Q1).slice(0,10);S2=sh(Q2).slice(0,10);S3=sh(Q3).slice(0,10);SB=[...BQ];ren();}
+function sw(i){if(i===3&&AS.slice(0,3).some(x=>x===null)){alert("⚠️ Complete all 3 activities first!");return;}CA=i;CQ=0;AN=false;updT();ren();}
+function updT(){document.querySelectorAll(".tab").forEach((t,i)=>{t.className="tab"+(i===CA?" active":AS[i]!==null?" done":"");});}
+function updH(){document.getElementById("XB").textContent="✨ "+SXP+" XP";document.getElementById("SB").textContent="⭐ "+SS+" Stars";updT();}
+function xp(m){const p=document.getElementById("XP");p.textContent=m;p.classList.add("show");setTimeout(()=>p.classList.remove("show"),1200);}
+function ren(){const a=document.getElementById("AA");if(CA===0)r1(a);else if(CA===1)r2(a);else if(CA===2)r3(a);else rb(a);updH();}
+function sRes(a,ai){
+  var s=AX[ai],mx=ai===3?20:10,pc=Math.round(s/mx*100);
+  var st=pc>=90?"⭐⭐⭐":pc>=60?"⭐⭐":"⭐";
+  var ad=AS.every(function(x){return x!==null;});
+  var emoji=pc>=90?"🏆":pc>=60?"🎉":"💪";
+  var html='<div class="res">';
+  html+='<div class="re">'+emoji+'</div>';
+  html+='<div class="rt">'+LBLS[ai]+' Complete! '+st+'</div>';
+  html+='<div class="rs">'+s+'/'+mx+' XP earned</div>';
+  html+='<div class="rx">+'+s+' XP 🌟</div>';
+  if(ad){
+    html+='<div style="background:linear-gradient(135deg,#ffd700,#ff8c00);border-radius:16px;padding:16px;margin:16px 0;text-align:center">';
+    html+='<h2 style="color:#1a1a2e">🎊 '+NN+' Mastered!</h2>';
+    html+='<p style="color:rgba(0,0,0,.7)">Total: '+SXP+' XP!</p></div>';
+  }
+  html+='<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">';
+  if(ai<2&&AS[ai+1]===null) html+='<button class="nxt" onclick="sw('+(ai+1)+')">Next Activity →</button>';
+  if(ai===2&&AS[3]===null) html+='<button class="nxt" onclick="sw(3)" style="background:linear-gradient(135deg,#e84393,#d63031)">👾 Boss Level!</button>';
+  html+='<button class="nxt" onclick="goBack()" style="background:rgba(255,255,255,.2)">← Back to Galaxy</button>';
+  html+='</div></div>';
+  a.innerHTML=html;
+}
+async function savP(ai){try{await fetch("/grammar/save-progress",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({xp:AX[ai],correct:AX[ai],total:10,activity:NID+"_a"+ai,topic:NN,wrong_topics:[]})});}catch(e){}updH();}
+function mR(a,data,ai,t,s){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const q=data[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};g.appendChild(b);});}
+function bR(a,data,ai,t,s,key){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const rd=data[CQ];const words=sh(rd.words);const pc=Math.round(CQ/10*100);const cor=rd[key||"noun"];
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Round ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qi">${rd.q}</div><div class="bar" id="BA"></div><div class="fb" id="FB"></div>`;
+const ar=document.getElementById("BA");const cls=["#74b9ff","#a29bfe","#fd79a8","#fdcb6e","#55efc4","#ff7675","#e17055","#00cec9"];let dn=false;
+words.forEach((w,i)=>{const b=document.createElement("div");b.className="bub";const sz=50+w.length*4;b.style.cssText=`width:${sz}px;height:${sz}px;left:${3+i*18}%;background:${cls[i%cls.length]};animation-duration:${2+Math.random()*2}s;animation-delay:${i*.15}s;`;b.textContent=w;
+b.onclick=()=>{if(dn)return;dn=true;const fb=document.getElementById("FB");if(w===cor){b.style.transform="scale(2)";b.style.opacity="0";AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.style.background="#d63031";fb.textContent=`❌ Answer was "${cor}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{dn=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};ar.appendChild(b);});}
+function rb(a){if(CQ>=10){sRes(a,3);return;}const q=SB[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">👾 Boss Level</div><div class="bbadge">⚡ 2 XP per question</div><div class="as">Mixed challenge — prove you master ${NN}!</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[3]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[3]+=2;SXP+=2;SS+=2;xp("+2 XP 🔥");fb.textContent="✅ Boss move! +2 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[3]=AX[3];savP(3);}rb(document.getElementById("AA"));},1400);};g.appendChild(b);});}
+function r1(a){mR(a,S1,0,'✏️ Fill in the Blank','Choose the correct preposition for each sentence.');}
+function r2(a){bR(a,S2,1,'🎯 Preposition Pop!','Pop only the PREPOSITION bubble!','noun');}
+function r3(a){mR(a,S3,2,'❓ Preposition MCQ','Test your knowledge of prepositions!');}
+init();
+</script></body></html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher's Dashboard - Little Linguists</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 36px 44px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #e0e0e0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-left h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 32px;
+            margin-bottom: 4px;
+        }
+
+        .header-left .subtitle {
+            color: #636e72;
+            font-size: 15px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(214, 48, 49, 0.4);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(214, 48, 49, 0.6);
+        }
+
+        .filter-section {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            padding: 22px 28px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 15px rgba(162, 155, 254, 0.3);
+        }
+
+        .filter-section h2 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .filter-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-group label {
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .filter-group select {
+            padding: 10px 14px;
+            border: 2px solid white;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            background: white;
+            color: #2d3436;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .filter-group select:hover {
+            transform: scale(1.02);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .filter-group select:focus {
+            border-color: #fdcb6e;
+        }
+
+        .load-btn {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            border: none;
+            padding: 11px 26px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0, 184, 148, 0.4);
+            height: fit-content;
+        }
+
+        .load-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.6);
+        }
+
+        .class-section {
+            margin-bottom: 40px;
+        }
+
+        .class-header {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            padding: 16px 24px;
+            border-radius: 14px;
+            color: white;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .class-header h2 {
+            font-size: 22px;
+        }
+
+        .class-header .student-count {
+            background: rgba(255,255,255,0.3);
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .students-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .students-table th {
+            padding: 13px 14px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .students-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        .students-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .students-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .rank {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #2d3436;
+            font-weight: bold;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .rank.top3 {
+            background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+            color: white;
+            box-shadow: 0 3px 10px rgba(214, 48, 49, 0.3);
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .xp-badge {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .stars-badge {
+            color: #ffd700;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .last-active {
+            color: #636e72;
+            font-size: 14px;
+        }
+
+        .last-active.recent {
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .no-students {
+            text-align: center;
+            padding: 40px;
+            color: #636e72;
+            font-size: 18px;
+        }
+
+        .loading-message {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #636e72;
+            display: none;
+        }
+
+        .loading-message.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .students-table {
+                font-size: 14px;
+            }
+
+            .students-table th,
+            .students-table td {
+                padding: 10px 8px;
+            }
+
+            .class-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <h1>👨‍🏫 Teacher's Dashboard</h1>
+                <p class="subtitle">Welcome, {{ teacher_name }}!</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                <button class="logout-btn" style="background: linear-gradient(135deg, #ffd700 0%, #e17055 100%); box-shadow: 0 5px 15px rgba(225,112,85,0.4);" onclick="window.location.href='/leaderboard'">
+                    🏆 View Leaderboard
+                </button>
+                <button class="logout-btn" style="margin-left: 40px;" onclick="window.location.href='/logout'">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <!-- Tab Switcher -->
+        <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+            <button onclick="showTab('students')" id="tab-students" style="padding:12px 28px;border:none;border-radius:15px;font-size:16px;font-weight:bold;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#667eea,#764ba2);color:white;box-shadow:0 4px 15px rgba(102,126,234,.4);transition:all .2s">📊 Class Overview</button>
+            <button onclick="showTab('grammar')" id="tab-grammar" style="padding:12px 28px;border:none;border-radius:15px;font-size:16px;font-weight:bold;font-family:inherit;cursor:pointer;background:rgba(102,126,234,.15);color:#667eea;border:2px solid #667eea;transition:all .2s">🌌 Grammar Progress</button>
+        </div>
+
+        <!-- Students Tab -->
+        <div id="students-tab">
+        <div class="filter-section">
+            <h2>📊 Select Class to View</h2>
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="classSelect">Class</label>
+                    <select id="classSelect">
+                        <option value="">Select Class</option>
+                        {% for class_num in all_classes %}
+                        <option value="{{ class_num }}">Class {{ class_num }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="divisionSelect">Division</label>
+                    <select id="divisionSelect">
+                        <option value="">Select Division</option>
+                        {% for division in all_divisions %}
+                        <option value="{{ division }}">Division {{ division }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button class="load-btn" onclick="loadClassStudents()">Load Students</button>
+            </div>
+        </div>
+
+        <!-- Loading Message -->
+        <div class="loading-message" id="loadingMessage">
+            <p style="font-size: 24px; margin-bottom: 10px;">⏳</p>
+            <p>Loading students...</p>
+        </div>
+
+        <!-- Student Display Area -->
+        <div id="studentsDisplay"></div>
+    </div><!-- end students-tab -->
+
+    <!-- Grammar Tab -->
+    <div id="grammar-tab" style="display:none">
+        <div class="filter-section">
+            <h2>🌌 Grammar Galaxy Progress</h2>
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="grammarClassSelect">Class</label>
+                    <select id="grammarClassSelect">
+                        <option value="">Select Class</option>
+                        {% for class_num in all_classes %}
+                        <option value="{{ class_num }}">Class {{ class_num }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="grammarDivSelect">Division</label>
+                    <select id="grammarDivSelect">
+                        <option value="">Select Division</option>
+                        {% for division in all_divisions %}
+                        <option value="{{ division }}">Division {{ division }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button class="load-btn" onclick="loadGrammarProgress()">Load Grammar Stats</button>
+            </div>
+        </div>
+        <div id="grammarDisplay">
+            <div style="text-align:center;padding:40px;color:#999;">Select a class and division to see Grammar progress.</div>
+        </div>
+    </div><!-- end grammar-tab -->
+
+    </div><!-- end container -->
+
+    <script>
+        function loadClassStudents() {
+            const selectedClass = document.getElementById('classSelect').value;
+            const selectedDivision = document.getElementById('divisionSelect').value;
+            const loadingMessage = document.getElementById('loadingMessage');
+            const studentsDisplay = document.getElementById('studentsDisplay');
+
+            if (!selectedClass || !selectedDivision) {
+                alert('Please select both Class and Division');
+                return;
+            }
+
+            loadingMessage.classList.add('show');
+            studentsDisplay.innerHTML = '';
+
+            fetch('/get_class_students', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    class: selectedClass,
+                    division: selectedDivision
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingMessage.classList.remove('show');
+
+                if (data.success) {
+                    displayStudents(data.students, selectedClass, selectedDivision, data.total_students);
+                } else {
+                    studentsDisplay.innerHTML = `
+                        <div class="no-students">
+                            <p style="font-size: 24px; margin-bottom: 10px;">❌</p>
+                            <p>${data.message || 'Error loading students'}</p>
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                loadingMessage.classList.remove('show');
+                console.error('Error:', error);
+                studentsDisplay.innerHTML = `
+                    <div class="no-students">
+                        <p style="font-size: 24px; margin-bottom: 10px;">⚠️</p>
+                        <p>Something went wrong. Please try again.</p>
+                    </div>
+                `;
+            });
+        }
+
+        function displayStudents(students, classNum, division, totalStudents) {
+            const studentsDisplay = document.getElementById('studentsDisplay');
+
+            if (students.length === 0) {
+                studentsDisplay.innerHTML = `
+                    <div class="no-students">
+                        <p style="font-size: 24px; margin-bottom: 10px;">📚</p>
+                        <p>No students found in Class ${classNum}${division}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="class-section">
+                    <div class="class-header">
+                        <h2>Class ${classNum}${division}</h2>
+                        <div class="student-count">${totalStudents} Student${totalStudents !== 1 ? 's' : ''}</div>
+                    </div>
+
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Level</th>
+                                <th>Total XP</th>
+                                <th>Stars</th>
+                                <th>Last Active</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            students.forEach((student, index) => {
+                const rank = index + 1;
+                const isTop3 = rank <= 3;
+                const lastDate = student.last_active.split(' ')[0];
+
+                html += `
+                    <tr>
+                        <td>
+                            <div class="rank ${isTop3 ? 'top3' : ''}">
+                                ${rank}
+                            </div>
+                        </td>
+                        <td><strong>${student.user_id}</strong></td>
+                        <td>${student.name}</td>
+                        <td>
+                            <span class="level-badge">🏆 Level ${student.level}</span>
+                        </td>
+                        <td>
+                            <span class="xp-badge">${student.total_xp} XP</span>
+                        </td>
+                        <td>
+                            <span class="stars-badge">${student.total_stars} ⭐</span>
+                        </td>
+                        <td>
+                            <span class="last-active">
+                                ${lastDate}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            studentsDisplay.innerHTML = html;
+        }
+
+        function showTab(tab) {
+            document.getElementById('students-tab').style.display = tab === 'students' ? '' : 'none';
+            document.getElementById('grammar-tab').style.display = tab === 'grammar' ? '' : 'none';
+            document.getElementById('tab-students').style.cssText = tab === 'students'
+                ? 'padding:12px 28px;border:none;border-radius:15px;font-size:16px;font-weight:bold;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#667eea,#764ba2);color:white;box-shadow:0 4px 15px rgba(102,126,234,.4);transition:all .2s'
+                : 'padding:12px 28px;border:none;border-radius:15px;font-size:16px;font-weight:bold;font-family:inherit;cursor:pointer;background:rgba(102,126,234,.15);color:#667eea;border:2px solid #667eea;transition:all .2s';
+            document.getElementById('tab-grammar').style.cssText = tab === 'grammar'
+                ? 'padding:12px 28px;border:none;border-radius:15px;font-size:16px;font-weight:bold;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:white;box-shadow:0 4px 15px rgba(108,92,231,.4);transition:all .2s'
+                : 'padding:12px 28px;border:none;border-radius:15px;font-size:16px;font-weight:bold;font-family:inherit;cursor:pointer;background:rgba(102,126,234,.15);color:#667eea;border:2px solid #667eea;transition:all .2s';
+        }
+
+        function loadGrammarProgress() {
+            const cls = document.getElementById('grammarClassSelect').value;
+            const div = document.getElementById('grammarDivSelect').value;
+            if (!cls || !div) { alert('Please select both Class and Division'); return; }
+            const display = document.getElementById('grammarDisplay');
+            display.innerHTML = '<div style="text-align:center;padding:30px;color:#667eea;font-size:18px;">⏳ Loading grammar stats...</div>';
+            fetch('/api/grammar/class-progress', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({class: cls, division: div})
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (!data.success) { display.innerHTML = '<div style="text-align:center;padding:30px;color:red;">Error loading data.</div>'; return; }
+                renderGrammarProgress(data, cls, div);
+            })
+            .catch(() => { display.innerHTML = '<div style="text-align:center;padding:30px;color:red;">⚠️ Error. Please try again.</div>'; });
+        }
+
+        function renderGrammarProgress(data, cls, div) {
+            const display = document.getElementById('grammarDisplay');
+            let html = '<div class="class-section"><div class="class-header"><h2>Class ' + cls + div + ' — Grammar Galaxy Progress</h2></div>';
+
+            // Summary bar - consistent with Class Overview card style
+            if (data.students && data.students.length > 0) {
+                const total  = data.students.length;
+                const active = data.students.filter(s => s.grammar_sessions > 0).length;
+                const avgAcc = total > 0 ? Math.round(data.students.reduce((a,s) => a + (s.accuracy||0), 0) / total) : 0;
+                const accColor = avgAcc >= 70 ? '#00b894' : avgAcc >= 50 ? '#e17055' : '#d63031';
+                html += '<div style="display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 22px;">';
+                [{icon:'\u{1F465}',label:'Total Students',val:total,color:'#667eea'},
+                 {icon:'\u{1F680}',label:'Active in Grammar',val:active,color:'#00b894'},
+                 {icon:'\u{1F3AF}',label:'Class Avg Accuracy',val:avgAcc+'%',color:accColor}
+                ].forEach(c => {
+                    html += '<div style="flex:1;min-width:130px;background:white;border:2px solid #e8e4f5;border-radius:16px;padding:18px;text-align:center;box-shadow:0 3px 10px rgba(102,126,234,.12);">';
+                    html += '<div style="font-size:30px;margin-bottom:6px;">' + c.icon + '</div>';
+                    html += '<div style="font-size:24px;font-weight:800;color:' + c.color + ';">' + c.val + '</div>';
+                    html += '<div style="font-size:13px;color:#636e72;margin-top:4px;">' + c.label + '</div></div>';
+                });
+                html += '</div>';
+            }
+
+            // Heatmap - themed to match app (light purple palette, not dark)
+            if (data.heatmap && data.heatmap.length > 0) {
+                const maxCount = data.heatmap[0].count || 1;
+                html += '<div style="background:linear-gradient(135deg,#f0ecff,#e8e0fa);border:2px solid #c9bff5;border-radius:18px;padding:22px;margin-bottom:22px;">';
+                html += '<h3 style="color:#6c5ce7;margin-bottom:14px;font-size:16px;font-family:inherit;">\uD83D\uDD25 Class Struggle Heatmap — Most Errors</h3>';
+                html += '<div style="display:flex;flex-direction:column;gap:10px;">';
+                data.heatmap.forEach(h => {
+                    const pct   = Math.round(h.count / maxCount * 100);
+                    const color = pct > 75 ? '#d63031' : pct > 50 ? '#e17055' : pct > 25 ? '#fdcb6e' : '#00b894';
+                    html += '<div style="display:flex;align-items:center;gap:12px;">';
+                    html += '<div style="width:170px;font-size:13px;color:#2d3436;flex-shrink:0;">' + h.topic + '</div>';
+                    html += '<div style="flex:1;background:rgba(0,0,0,.1);border-radius:6px;height:18px;overflow:hidden;">';
+                    html += '<div style="width:' + pct + '%;height:100%;background:' + color + ';border-radius:6px;transition:width .6s;"></div></div>';
+                    html += '<div style="color:#636e72;font-size:12px;width:28px;text-align:right;">' + h.count + '</div></div>';
+                });
+                html += '</div></div>';
+            }
+
+            // Students table - using same badge CSS classes as Class Overview
+            if (!data.students || data.students.length === 0) {
+                html += '<div style="text-align:center;color:#999;padding:30px;">No grammar activity found for this class yet.</div>';
+            } else {
+                html += '<table class="students-table"><thead><tr>' +
+                    '<th>Name</th><th>Quest Island</th><th>Sessions</th>' +
+                    '<th>Accuracy</th><th>XP from Grammar</th><th>Weakest Topic</th>' +
+                    '</tr></thead><tbody>';
+                data.students.forEach(s => {
+                    const accBg  = s.accuracy >= 80 ? 'linear-gradient(135deg,#00b894,#00cec9)' : s.accuracy >= 60 ? 'linear-gradient(135deg,#e17055,#fdcb6e)' : 'linear-gradient(135deg,#d63031,#e17055)';
+                    const noData = s.grammar_sessions === 0;
+                    html += '<tr' + (noData ? ' style="opacity:.6"' : '') + '>';
+                    html += '<td><strong>' + s.name + '</strong></td>';
+                    html += '<td><span class="level-badge" style="font-size:12px;">\uD83D\uDDFA\uFE0F ' + s.quest_island + '</span></td>';
+                    html += '<td>' + s.grammar_sessions + ' session' + (s.grammar_sessions !== 1 ? 's' : '') + '</td>';
+                    html += '<td><span class="xp-badge" style="background:' + accBg + ';">' + s.accuracy + '%</span></td>';
+                    html += '<td><span class="xp-badge">\u2B50 ' + (s.grammar_xp || 0) + ' XP</span></td>';
+                    html += '<td class="last-active">' + (s.weakest_topic || 'No data yet') + '</td>';
+                    html += '</tr>';
+                });
+                html += '</tbody></table>';
+            }
+            html += '</div>';
+            display.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

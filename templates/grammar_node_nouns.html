@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Nouns Planet - Grammar Galaxy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Comic Sans MS",Arial,sans-serif;background:linear-gradient(135deg,#0d1b2a,#051a18,#020e0d);min-height:100vh;padding:20px;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto}
+.nh{background:linear-gradient(135deg,#00b894,#00cec9);border-radius:22px;padding:22px 28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 8px 32px rgba(0,184,148,.4)}
+.ntw{display:flex;align-items:center;gap:14px}
+.ni{font-size:48px}.nn{font-size:26px;font-weight:bold;color:white}
+.nd{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sr{display:flex;gap:10px}
+.sb{background:rgba(255,255,255,.2);padding:6px 14px;border-radius:12px;color:white;font-size:14px;font-weight:bold}
+.bb{background:rgba(255,255,255,.2);color:white;border:none;padding:8px 18px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.bb:hover{background:rgba(255,255,255,.35)}
+.tabs{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.tab{flex:1;min-width:160px;padding:14px 12px;border-radius:16px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:14px;font-weight:bold;cursor:pointer;transition:all .3s;text-align:center;font-family:inherit}
+.tab:hover{background:rgba(255,255,255,.15);color:white}
+.tab.active{background:linear-gradient(135deg,#00b894,#00cec9);color:white;border-color:#00b894;box-shadow:0 4px 16px rgba(0,184,148,.4)}
+.tab.done{border-color:#ffd700;color:#ffd700}
+.tab.done::after{content:" ✓"}
+.aa{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;min-height:400px}
+.at{font-size:22px;font-weight:bold;color:#ffd700;margin-bottom:6px}
+.as{color:rgba(255,255,255,.55);font-size:13px;margin-bottom:20px}
+.pw{margin-bottom:20px}.pt{background:rgba(255,255,255,.12);height:10px;border-radius:5px;overflow:hidden}
+.pf{background:linear-gradient(90deg,#00b894,#ffd700);height:100%;border-radius:5px;transition:width .5s}
+.pl{color:rgba(255,255,255,.5);font-size:12px;margin-top:4px}
+.qb{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;font-size:18px;color:white;text-align:center;margin-bottom:20px;line-height:1.7}
+.blank{color:#ffd700;font-weight:bold;font-size:22px}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.opt{padding:14px 16px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:white;font-size:15px;font-family:inherit;font-weight:bold;border-radius:14px;cursor:pointer;transition:all .3s;text-align:left}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.opt:disabled{cursor:not-allowed}
+.opt.ok{background:linear-gradient(135deg,#00b894,#00cec9)!important;border-color:#00cec9!important}
+.opt.no{background:linear-gradient(135deg,#ff7675,#d63031)!important;border-color:#d63031!important}
+.fb{padding:12px 18px;border-radius:12px;font-size:15px;font-weight:bold;margin-top:12px;text-align:center;display:none}
+.fb.show{display:block}.fb.ok{background:rgba(0,184,148,.25);color:#00b894;border:1px solid #00b894}
+.fb.no{background:rgba(255,118,117,.25);color:#ff7675;border:1px solid #ff7675}
+.xpp{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;font-size:32px;font-weight:bold;padding:20px 40px;border-radius:20px;z-index:9999;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.xpp.show{transform:translate(-50%,-50%) scale(1)}
+.res{text-align:center;padding:30px 0}
+.re{font-size:72px;margin-bottom:16px}.rt{font-size:26px;font-weight:bold;color:#ffd700;margin-bottom:10px}
+.rs{font-size:17px;color:rgba(255,255,255,.8);margin-bottom:16px}
+.rx{display:inline-block;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a1a2e;padding:10px 28px;border-radius:16px;font-size:22px;font-weight:bold;margin-bottom:20px}
+.nxt{background:linear-gradient(135deg,#00b894,#00cec9);color:white;border:none;padding:12px 28px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;margin:6px;transition:transform .2s}
+.nxt:hover{transform:scale(1.04)}
+.bbadge{display:inline-block;background:linear-gradient(135deg,#e84393,#d63031);color:white;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:12px}
+.bar{position:relative;background:rgba(0,0,0,.3);border-radius:16px;height:320px;margin-bottom:16px;border:2px solid rgba(255,255,255,.1)}
+.bub{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;color:white;text-align:center;padding:4px;cursor:pointer;user-select:none;animation:rise linear forwards}
+@keyframes rise{from{bottom:-60px}to{bottom:110%}}
+.bub:hover{transform:scale(1.1)}
+.qi{background:rgba(255,255,255,.1);border-radius:12px;padding:14px;font-size:16px;color:white;text-align:center;margin-bottom:14px;font-weight:bold}
+.dz{min-height:54px;border:2px dashed rgba(255,255,255,.3);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wt{padding:9px 14px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px;transition:all .2s}
+.wt:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+.wt.used{opacity:.3;pointer-events:none}
+.tc{padding:9px 14px;background:linear-gradient(135deg,#00b894,#00cec9);border-radius:10px;color:white;font-weight:bold;cursor:pointer;border:none;font-family:inherit;font-size:14px}
+</style></head><body>
+<div class="container">
+<div class="nh">
+  <div class="ntw"><div class="ni">🌍</div><div><div class="nn">Nouns Planet</div><div class="nd">People, places, things, ideas — the names of everything!</div></div></div>
+  <div class="hr"><div class="sr"><div class="sb" id="XB">✨ 0 XP</div><div class="sb" id="SB">⭐ 0 Stars</div></div><a class="bb" href="/grammar">← Back to Galaxy</a></div>
+</div>
+<div class="tabs">
+  <div class="tab active" id="T0" onclick="sw(0)">🎯 Activity 1<br><small>Noun Catcher</small></div>
+  <div class="tab" id="T1" onclick="sw(1)">✏️ Activity 2<br><small>Fill in Blank</small></div>
+  <div class="tab" id="T2" onclick="sw(2)">❓ Activity 3<br><small>Noun MCQ</small></div>
+  <div class="tab" id="T3" onclick="sw(3)">👾 Boss Level<br><small>Mix Challenge</small></div>
+</div>
+<div class="aa" id="AA"></div>
+</div>
+<div class="xpp" id="XP"></div>
+<script>
+const NID="nouns",NN="Nouns";
+const LBLS=["🎯 Noun Catcher","✏️ Fill in Blank","❓ Noun MCQ","👾 Boss Level"];
+const Q1=[{q:"Pop the NOUN!",words:["River","Run","Happy","Quickly","She"],noun:"River"},
+ {q:"Pop the NOUN!",words:["School","Beautiful","Jump","Slowly","They"],noun:"School"},
+ {q:"Pop the NOUN!",words:["Teacher","Eat","Very","Clever","We"],noun:"Teacher"},
+ {q:"Pop the NOUN!",words:["Market","Swim","Often","Blue","I"],noun:"Market"},
+ {q:"Pop the NOUN!",words:["Forest","Grow","Never","Brave","He"],noun:"Forest"},
+ {q:"Pop the NOUN!",words:["Garden","Play","Quietly","Sweet","She"],noun:"Garden"},
+ {q:"Pop the NOUN!",words:["Mountain","Climb","Fast","Strong","We"],noun:"Mountain"},
+ {q:"Pop the NOUN!",words:["Cloud","Float","Gently","Tiny","They"],noun:"Cloud"},
+ {q:"Pop the NOUN!",words:["Train","Travel","Rapidly","Loud","I"],noun:"Train"},
+ {q:"Pop the NOUN!",words:["Baby","Sleep","Lovingly","Soft","He"],noun:"Baby"},
+ {q:"Pop the NOUN!",words:["Doctor","Speaks","Silently","Kind","She"],noun:"Doctor"},
+ {q:"Pop the NOUN!",words:["City","Grow","Quickly","Busy","We"],noun:"City"},
+ {q:"Pop the NOUN!",words:["Mango","Eat","Greedily","Fresh","You"],noun:"Mango"},
+ {q:"Pop the NOUN!",words:["Star","Rise","Slowly","Shiny","It"],noun:"Star"},
+ {q:"Pop the NOUN!",words:["Temple","Visit","Regularly","Ancient","They"],noun:"Temple"},
+ {q:"Pop the NOUN!",words:["Lion","Roar","Loudly","Fierce","It"],noun:"Lion"},
+ {q:"Pop the NOUN!",words:["River","Flow","Calmly","Wide","We"],noun:"River"},
+ {q:"Pop the NOUN!",words:["Elder","Speak","Softly","Wise","He"],noun:"Elder"},
+ {q:"Pop the NOUN!",words:["Cake","Bake","Carefully","Delicious","She"],noun:"Cake"},
+ {q:"Pop the NOUN!",words:["Wind","Blow","Powerfully","Strong","It"],noun:"Wind"}];
+const Q2=[{q:"The ___ barked loudly. (animal)",correct:"dog",options:["dog","run","happy","quickly"]},
+ {q:"She went to the ___ to buy vegetables.",correct:"market",options:["market","blue","slowly","clever"]},
+ {q:"The ___ shone brightly at night.",correct:"moon",options:["moon","swim","beautiful","we"]},
+ {q:"He reads a ___ every evening.",correct:"book",options:["book","jump","quietly","they"]},
+ {q:"The ___ flies high in the sky.",correct:"bird",options:["bird","play","gentle","she"]},
+ {q:"We visited the ___ on our trip.",correct:"museum",options:["museum","climb","fast","he"]},
+ {q:"The ___ roared in the jungle.",correct:"lion",options:["lion","float","tiny","they"]},
+ {q:"She put the flowers in a ___.",correct:"vase",options:["vase","travel","loud","I"]},
+ {q:"The ___ played music all night.",correct:"band",options:["band","sleep","soft","he"]},
+ {q:"He fixed the ___ in an hour.",correct:"clock",options:["clock","speak","kind","she"]},
+ {q:"The ___ in the pond were beautiful.",correct:"flowers",options:["flowers","grow","quick","we"]},
+ {q:"She wore a golden ___.",correct:"necklace",options:["necklace","eat","fresh","you"]},
+ {q:"The ___ lit up the night sky.",correct:"stars",options:["stars","rise","shiny","it"]},
+ {q:"We crossed the ___ by boat.",correct:"river",options:["river","visit","ancient","they"]},
+ {q:"The ___ solved the problem easily.",correct:"student",options:["student","roar","loud","it"]},
+ {q:"He planted a ___ in the garden.",correct:"tree",options:["tree","flow","wide","we"]},
+ {q:"The ___ spoke with great wisdom.",correct:"elder",options:["elder","speak","soft","he"]},
+ {q:"She baked a ___ for the party.",correct:"cake",options:["cake","bake","delicious","she"]},
+ {q:"The ___ blew strongly from the sea.",correct:"wind",options:["wind","blow","powerful","it"]},
+ {q:"He scored a goal with his ___.",correct:"foot",options:["foot","run","quick","I"]}];
+const Q3=[{q:"A noun is the name of a:",options:["Action","Person/place/thing/idea","Feeling only","Description"],correct:"Person/place/thing/idea"},
+ {q:"Which is a PROPER noun?",options:["City","Girl","London","River"],correct:"London"},
+ {q:"Which is a COMMON noun?",options:["Aaryan","India","Teacher","Ganges"],correct:"Teacher"},
+ {q:"Which is an ABSTRACT noun?",options:["Table","River","Happiness","Doctor"],correct:"Happiness"},
+ {q:"Which is a COLLECTIVE noun?",options:["Bird","Flock","Courage","Mountain"],correct:"Flock"},
+ {q:"Which is a MATERIAL noun?",options:["Love","School","Gold","Courage"],correct:"Gold"},
+ {q:"Proper nouns always start with a:",options:["Lowercase letter","Capital letter","Vowel","Consonant"],correct:"Capital letter"},
+ {q:"Which of these is a COUNTABLE noun?",options:["Milk","Water","Chair","Sand"],correct:"Chair"},
+ {q:"Which of these is an UNCOUNTABLE noun?",options:["Book","Chair","Water","Dog"],correct:"Water"},
+ {q:"The word 'flock' is a collective noun for:",options:["Bees","Wolves","Birds","Fish"],correct:"Birds"},
+ {q:"Which group contains ALL nouns?",options:["Run, happy, dog","School, teacher, joy","Jump, quick, city","Red, slowly, book"],correct:"School, teacher, joy"},
+ {q:"Which is NOT a noun?",options:["Wisdom","Courage","Beautiful","Honesty"],correct:"Beautiful"},
+ {q:"'Mumbai' is what type of noun?",options:["Common","Abstract","Proper","Collective"],correct:"Proper"},
+ {q:"A 'pride' is a collective noun for:",options:["Wolves","Lions","Fish","Bees"],correct:"Lions"},
+ {q:"Which is a noun of QUALITY?",options:["Gold","Class","Kindness","Mumbai"],correct:"Kindness"},
+ {q:"Which sentence contains a NOUN used as SUBJECT?",options:["She runs fast.","The dog barked.","Jump quickly!","Very tall she."],correct:"The dog barked."},
+ {q:"Which is an example of a COMPOUND noun?",options:["Quickly","Toothbrush","Beautiful","Kindly"],correct:"Toothbrush"},
+ {q:"'A swarm of bees' — swarm is a ___ noun.",options:["Proper","Abstract","Material","Collective"],correct:"Collective"},
+ {q:"Which is a noun that can be pluralized?",options:["Honesty","Information","Table","Courage"],correct:"Table"},
+ {q:"Which is CORRECT?",options:["She has lot of kindnesses.","Kindness is a virtue.","The kindness is big.","Kindnesses are good."],correct:"Kindness is a virtue."}];
+const BQ=[{q:"Pop the NOUN: She ran quickly to the market.",correct:"market",options:["market","ran","quickly","She"]},
+ {q:"Which is an ABSTRACT noun?",correct:"Courage",options:["Courage","River","Teacher","Mumbai"]},
+ {q:"Which is a COLLECTIVE noun for bees?",correct:"Swarm",options:["Swarm","Flock","Pack","Pride"]},
+ {q:"'London' is a ___ noun.",correct:"Proper",options:["Proper","Common","Abstract","Collective"]},
+ {q:"Which is UNCOUNTABLE?",correct:"Milk",options:["Milk","Chair","Dog","Book"]},
+ {q:"Which group contains ALL nouns?",correct:"School, teacher, joy",options:["School, teacher, joy","Run, happy, dog","Jump, quick, city","Red, slowly, book"]},
+ {q:"A COMPOUND noun example:",correct:"Toothbrush",options:["Toothbrush","Quickly","Beautiful","Kindly"]},
+ {q:"Which is a MATERIAL noun?",correct:"Gold",options:["Gold","Love","Teacher","School"]},
+ {q:"Proper nouns always start with:",correct:"Capital letter",options:["Capital letter","Lowercase","A vowel","A consonant"]},
+ {q:"A 'pride' is collective noun for:",correct:"Lions",options:["Lions","Wolves","Birds","Fish"]}];
+function goBack(){window.location.href="/grammar";}
+function sh(a){return[...a].sort(()=>Math.random()-.5);}
+let SXP=0,SS=0,CA=0,AS=[null,null,null,null],CQ=0,AX=[0,0,0,0],AN=false;
+let S1,S2,S3,SB;
+function init(){S1=sh(Q1).slice(0,10);S2=sh(Q2).slice(0,10);S3=sh(Q3).slice(0,10);SB=[...BQ];ren();}
+function sw(i){if(i===3&&AS.slice(0,3).some(x=>x===null)){alert("⚠️ Complete all 3 activities first!");return;}CA=i;CQ=0;AN=false;updT();ren();}
+function updT(){document.querySelectorAll(".tab").forEach((t,i)=>{t.className="tab"+(i===CA?" active":AS[i]!==null?" done":"");});}
+function updH(){document.getElementById("XB").textContent="✨ "+SXP+" XP";document.getElementById("SB").textContent="⭐ "+SS+" Stars";updT();}
+function xp(m){const p=document.getElementById("XP");p.textContent=m;p.classList.add("show");setTimeout(()=>p.classList.remove("show"),1200);}
+function ren(){const a=document.getElementById("AA");if(CA===0)r1(a);else if(CA===1)r2(a);else if(CA===2)r3(a);else rb(a);updH();}
+function sRes(a,ai){
+  var s=AX[ai],mx=ai===3?20:10,pc=Math.round(s/mx*100);
+  var st=pc>=90?"⭐⭐⭐":pc>=60?"⭐⭐":"⭐";
+  var ad=AS.every(function(x){return x!==null;});
+  var emoji=pc>=90?"🏆":pc>=60?"🎉":"💪";
+  var html='<div class="res">';
+  html+='<div class="re">'+emoji+'</div>';
+  html+='<div class="rt">'+LBLS[ai]+' Complete! '+st+'</div>';
+  html+='<div class="rs">'+s+'/'+mx+' XP earned</div>';
+  html+='<div class="rx">+'+s+' XP 🌟</div>';
+  if(ad){
+    html+='<div style="background:linear-gradient(135deg,#ffd700,#ff8c00);border-radius:16px;padding:16px;margin:16px 0;text-align:center">';
+    html+='<h2 style="color:#1a1a2e">🎊 '+NN+' Mastered!</h2>';
+    html+='<p style="color:rgba(0,0,0,.7)">Total: '+SXP+' XP!</p></div>';
+  }
+  html+='<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">';
+  if(ai<2&&AS[ai+1]===null) html+='<button class="nxt" onclick="sw('+(ai+1)+')">Next Activity →</button>';
+  if(ai===2&&AS[3]===null) html+='<button class="nxt" onclick="sw(3)" style="background:linear-gradient(135deg,#e84393,#d63031)">👾 Boss Level!</button>';
+  html+='<button class="nxt" onclick="goBack()" style="background:rgba(255,255,255,.2)">← Back to Galaxy</button>';
+  html+='</div></div>';
+  a.innerHTML=html;
+}
+async function savP(ai){try{await fetch("/grammar/save-progress",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({xp:AX[ai],correct:AX[ai],total:10,activity:NID+"_a"+ai,topic:NN,wrong_topics:[]})});}catch(e){}updH();}
+function mR(a,data,ai,t,s){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const q=data[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};g.appendChild(b);});}
+function bR(a,data,ai,t,s,key){if(AS[ai]!==null&&CQ>=10){sRes(a,ai);return;}const rd=data[CQ];const words=sh(rd.words);const pc=Math.round(CQ/10*100);const cor=rd[key||"noun"];
+a.innerHTML=`<div class="at">${t}</div><div class="as">${s}</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Round ${CQ+1} of 10 · ${AX[ai]} XP earned</div></div><div class="qi">${rd.q}</div><div class="bar" id="BA"></div><div class="fb" id="FB"></div>`;
+const ar=document.getElementById("BA");const cls=["#74b9ff","#a29bfe","#fd79a8","#fdcb6e","#55efc4","#ff7675","#e17055","#00cec9"];let dn=false;
+words.forEach((w,i)=>{const b=document.createElement("div");b.className="bub";const sz=50+w.length*4;b.style.cssText=`width:${sz}px;height:${sz}px;left:${3+i*18}%;background:${cls[i%cls.length]};animation-duration:${2+Math.random()*2}s;animation-delay:${i*.15}s;`;b.textContent=w;
+b.onclick=()=>{if(dn)return;dn=true;const fb=document.getElementById("FB");if(w===cor){b.style.transform="scale(2)";b.style.opacity="0";AX[ai]++;SXP++;SS++;xp("+1 XP ⭐");fb.textContent="✅ Correct! +1 XP";fb.className="fb show ok";}else{b.style.background="#d63031";fb.textContent=`❌ Answer was "${cor}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{dn=false;if(CQ>=10){AS[ai]=AX[ai];savP(ai);}ren();},1400);};ar.appendChild(b);});}
+function rb(a){if(CQ>=10){sRes(a,3);return;}const q=SB[CQ];const opts=sh(q.options);const pc=Math.round(CQ/10*100);
+a.innerHTML=`<div class="at">👾 Boss Level</div><div class="bbadge">⚡ 2 XP per question</div><div class="as">Mixed challenge — prove you master ${NN}!</div><div class="pw"><div class="pt"><div class="pf" style="width:${pc}%"></div></div><div class="pl">Question ${CQ+1} of 10 · ${AX[3]} XP earned</div></div><div class="qb">${q.q.replace(/___/g,"<span class='blank'>___</span>")}</div><div class="og" id="OG"></div><div class="fb" id="FB"></div>`;
+const g=document.getElementById("OG");opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=()=>{if(AN)return;AN=true;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q.correct)x.classList.add("ok");});const fb=document.getElementById("FB");
+if(o===q.correct){b.classList.add("ok");AX[3]+=2;SXP+=2;SS+=2;xp("+2 XP 🔥");fb.textContent="✅ Boss move! +2 XP";fb.className="fb show ok";}else{b.classList.add("no");fb.textContent=`❌ Answer: "${q.correct}"`;fb.className="fb show no";}
+CQ++;setTimeout(()=>{AN=false;if(CQ>=10){AS[3]=AX[3];savP(3);}rb(document.getElementById("AA"));},1400);};g.appendChild(b);});}
+function r1(a){bR(a,S1,0,'🎯 Noun Catcher!','Pop only the NOUN bubble! Avoid verbs, adjectives, adverbs.','noun');}
+function r2(a){mR(a,S2,1,'✏️ Fill in the Blank','Choose the correct noun to complete each sentence.');}
+function r3(a){mR(a,S3,2,'❓ Noun MCQ','Test your knowledge about nouns!');}
+init();
+</script></body></html>
